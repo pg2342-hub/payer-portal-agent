@@ -24,4 +24,6 @@ python scripts/record.py --worker scripted --runs 1
 golive run
 ```
 
+`runs/claude/fix_run1.jsonl` is the first live pass on all 30 referrals (30 of 30, no prompt changes followed); `run1` to `run3` are the gate runs.
+
 Live Claude runs happen in GitHub Actions (`claude runs` workflow) and are graded offline from the recordings in `runs/claude/`.

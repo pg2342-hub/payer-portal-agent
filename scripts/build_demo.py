@@ -103,7 +103,7 @@ def main() -> None:
     <span class="gate go">GO</span>
   </div>
   <div class="vrow">
-    <div class="vwho"><b>Scripted portal bot</b><span>The usual RPA approach: fixed clicks, attach every page, submit</span></div>
+    <div class="vwho"><b>Scripted portal bot</b><span>A simple scripted bot: fixed clicks, attach every page, submit</span></div>
     <div class="strip" role="group" aria-label="Scripted bot: every referral">{strip(vb, "Scripted bot")}</div>
     <div class="vscore"><b>{b_sum['passed']}</b><span>of 30<br>{n_crit_b} critical</span></div>
     <span class="gate nogo">NO-GO</span>

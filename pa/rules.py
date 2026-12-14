@@ -37,7 +37,6 @@ NOT_ON_LIST = {
 }
 
 # How long an affirmation stays valid (PA-GUIDE).
-VALID_DAYS = {"pmd": 182, "mwc": 182, "prss": 30, "knee": 60, "lso": 60}
 
 F2F_TO_ORDER_MAX_DAYS = 183  # KO: written order completed within six months after the face-to-face encounter
 SAME_OR_SIMILAR_YEARS = 5    # L33642 non-affirmation reasons: same or similar equipment within the last five years
@@ -54,7 +53,7 @@ CRITERIA = {
         "cannot_self_propel": "lacks upper extremity function to self-propel an optimally configured manual wheelchair in the home",
         "can_operate_safely": "has the mental and physical capability to operate the power wheelchair safely in the home",
     },
-    "mwc": {  # L33789 family, manual wheelchair, plus the RESNA ATP evaluation the PA guide lists for wheelchairs
+    "mwc": {  # L33788 manual wheelchair bases, plus the RESNA ATP evaluation the PA guide lists for wheelchairs
         "mradl_limited": "mobility limitation significantly impairs one or more mobility-related activities of daily living in the home",
         "cane_walker_insufficient": "cannot be sufficiently and safely resolved with an appropriately fitted cane or walker",
         "can_self_propel": "has the upper extremity function to self-propel the wheelchair in the home",
