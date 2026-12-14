@@ -1,0 +1,283 @@
+<!doctype html><html lang="en"><head>
+<!-- demo-chrome --><meta name="theme-color" content="#ffffff"><link rel="icon" href="https://pranavgudise.dev/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="https://pranavgudise.dev/kit/demo.css"><!-- /demo-chrome -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prior authorization agent in a payer portal</title>
+<meta name="description" content="A Claude agent works 30 Medicare DME prior authorization referrals in a mock payer portal: 30 of 30 on all three runs with a person approving every submit; a scripted portal bot passes 10.">
+<style>
+/* Shared demo layout, copied from the approved pilots. Keep it; add page-specific rules below it. */
+
+.head{padding:8px 0 0}
+.head h1{margin:40px 0 14px}
+.head .lead{max-width:38em}
+/* verdict: the same 25 cases under the same gate, one square per case */
+.verdict{margin:36px 0 0;border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;overflow:hidden}
+.vhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;padding:18px 24px;border-bottom:1px solid var(--rule)}
+.vhead h2{all:unset;font:300 22px/1.2 var(--serif)}
+.vhead p{margin:0;color:var(--ink-2);font-size:15px}
+.vhead p b{color:var(--ink)}
+.vrow,.arow{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 7.5em 5.5em;align-items:center;gap:20px;padding:22px 24px}
+.vrow+.vrow{border-top:1px solid var(--rule-soft)}
+.vwho b,.awho b{display:block;font:300 20px/1.2 var(--serif)}
+.vwho span,.awho span{display:block;color:var(--ink-2);font-size:14px;line-height:1.4;margin-top:4px}
+.strip{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:4px}
+.cell{display:block;aspect-ratio:1;border-radius:4px;border:1.5px solid transparent;transition:transform .2s var(--ease),box-shadow .2s}
+.cell.pass{background:var(--green)}
+.cell.fail{background:var(--paper);border-color:var(--ink)}
+.cell.crit{background:var(--ink)}
+.cell:hover,.cell:focus-visible,.cell.lit{transform:translateY(-3px);box-shadow:0 6px 12px -6px rgb(27 26 23/.5)}
+.vscore b{font:300 44px/1 var(--serif)}
+.vscore span{display:block;color:var(--ink-2);font-size:13px;line-height:1.35;margin-top:4px}
+.gate{justify-self:end;display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:0 14px;border-radius:999px;font:500 13px/1 var(--mono);letter-spacing:.06em}
+.gate.go{background:var(--green-wash);color:var(--green)}
+.gate.nogo{background:var(--ink);color:var(--paper)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;padding:14px 24px;border-top:1px solid var(--rule);color:var(--ink-2);font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:12px;height:12px;border-radius:3px;border:1.5px solid transparent}
+.legend .pass{background:var(--green)}.legend .fail{border-color:var(--ink)}.legend .crit{background:var(--ink)}
+/* page body: content and a side column */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:56px;align-items:start;margin-top:8px}
+.side{position:sticky;top:24px;margin-top:64px;display:grid;gap:22px;font-size:14px;color:var(--ink-2)}
+.side h3{margin:0 0 6px;font:500 13px/1.3 var(--sans);color:var(--ink)}
+.side p{margin:0}
+.side nav a{display:block;padding:5px 0;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--rule-soft)}
+.side nav a:hover{color:var(--ink)}
+.side pre{font-size:12px;margin:6px 0 0}
+.point{font-size:17px;max-width:40em;margin:0}
+.point b{font-weight:500}
+.seg{display:flex;width:fit-content;max-width:100%;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid var(--rule);border-radius:999px;margin:0 0 16px;background:#f7f7f5}
+.seg button{min-height:34px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font:500 14px/1 var(--sans);cursor:pointer}
+.seg button span{font-weight:400;opacity:.8}
+.seg button[aria-checked=true]{background:var(--ink);color:var(--paper)}
+.n{font-family:var(--mono);font-size:13px}
+.tag{font:400 12px/1 var(--mono);border:1px solid var(--rule);border-radius:999px;padding:4px 8px;white-space:nowrap}
+.tx{max-width:340px}.ch{font-size:13px;color:var(--ink-2);margin-top:4px}
+.v{white-space:nowrap;font-weight:500}
+.v.ok{color:var(--green)}
+.v.bad{white-space:normal;color:var(--ink)}
+.v.bad.crit::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--ink);margin-right:6px;vertical-align:1px}
+.why{font-weight:400;font-size:13px;color:var(--ink-2);margin-top:4px;max-width:240px}
+#cases tr.lit td{background:var(--green-wash)}
+#cases tr{scroll-margin-top:24px}
+.abl{border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;overflow:hidden}
+.arow{grid-template-columns:minmax(0,13em) minmax(0,1fr) 6.5em}
+.arow+.arow{border-top:1px solid var(--rule-soft)}
+.ascore{font:400 15px/1 var(--sans);color:var(--ink-2)}
+.ascore b{font:300 30px/1 var(--serif);color:var(--ink)}
+.ascore span{display:block;font-size:13px;margin-top:4px}
+.note{color:var(--ink-2);font-size:15px;max-width:44em;margin-top:14px}
+.rule{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rule div{border:1px solid var(--rule);border-radius:16px;padding:20px 22px;background:#f7f7f5}
+.rule div:last-child{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.rule h3{margin:0 0 6px;font:300 22px/1.2 var(--serif)}
+.rule p{margin:0 0 10px;font-size:15px;opacity:.85}
+.rule ul{margin:0;font-size:15px}
+.rule div:last-child li::marker{color:rgb(244 242 236/.6)}
+.sev{font:500 12px/1 var(--mono);padding:4px 8px;border-radius:999px;border:1px solid var(--rule)}
+.sev-critical{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.sev-low{color:var(--ink-2)}
+@media (max-width:1000px){
+ .layout{grid-template-columns:minmax(0,1fr);gap:0}
+ .side{position:static;margin-top:48px;order:2}
+ .vrow{grid-template-columns:minmax(0,1fr) auto;gap:14px 16px}
+ .vrow .strip{grid-column:1/-1;grid-row:2}
+ .vscore{grid-row:3}.vrow .gate{grid-row:3}
+ .arow{grid-template-columns:minmax(0,1fr) auto;gap:12px 16px}
+ .arow .strip{grid-column:1/-1;grid-row:2}
+ .ascore{grid-column:2;grid-row:1}
+ .rule{grid-template-columns:1fr}
+}
+@media (max-width:640px){.vrow,.arow{padding:18px}.vhead{padding:16px 18px}.strip{gap:3px}.tx{max-width:none}}
+@media (prefers-reduced-motion:reduce){.cell{transition:none}}
+
+/* ---- page-specific rules go here ---- */
+.content h2{margin-top:56px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0 0}
+.facts div{border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;padding:18px 20px}
+.facts b{display:block;font:300 34px/1 var(--serif);font-variant-numeric:tabular-nums}
+.facts span{display:block;color:var(--ink-2);font-size:14px;margin-top:8px;line-height:1.4}
+.pl{border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;overflow:hidden}
+.pl .seg{margin:16px 20px 0;background:var(--paper);border-radius:14px;width:auto}
+.pl .seg button{border-radius:10px;text-align:left;line-height:1.25;padding:8px 12px}
+.fax{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:16px 20px 0;font-size:13px;color:var(--ink-2)}
+.fax .pg{display:inline-flex;flex-direction:column;justify-content:space-between;width:74px;height:92px;padding:8px;border:1px solid var(--rule);border-radius:6px;background:var(--paper);font:400 11px/1.25 var(--sans);color:var(--ink-2)}
+.fax .pg b{font:400 11px/1 var(--mono);color:var(--ink)}
+.fax .pg.sent{border-color:var(--green);box-shadow:inset 0 0 0 1.5px var(--green)}
+.fax .pg.other{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.fax .pg.other b{color:var(--paper)}
+.fax .k{display:flex;gap:14px;flex-wrap:wrap;width:100%;margin-top:2px}
+.fax .k i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;border:1.5px solid var(--rule)}
+.fax .k .s{border-color:var(--green)}.fax .k .o{background:var(--ink);border-color:var(--ink)}
+.stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;padding:18px 20px 20px}
+.screen{border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--paper);position:relative}
+.screen img{display:block;width:100%;aspect-ratio:1100/600;object-fit:cover;object-position:top}
+.screen.lock::after{content:"Submit is locked until a person approves this exact screen";position:absolute;left:12px;right:12px;bottom:12px;padding:10px 12px;border-radius:8px;background:var(--ink);color:var(--paper);font:500 13px/1.3 var(--sans)}
+.panel{display:flex;flex-direction:column;gap:12px;font-size:15px}
+.panel .stepn{font:400 12px/1 var(--mono);color:var(--ink-2)}
+.panel p{margin:0}
+.panel .box{border:1px solid var(--rule);border-radius:10px;background:var(--paper);padding:12px 14px;font-size:14px;line-height:1.5;max-height:240px;overflow:auto}
+.panel .box h4{margin:0 0 6px;font:500 13px/1.3 var(--sans)}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots button{width:26px;height:8px;min-height:0;border-radius:99px;border:0;background:var(--rule);cursor:pointer;padding:0}
+.dots button[aria-current=true]{background:var(--ink)}
+.dots button.done{background:var(--green)}
+.ctl{display:flex;gap:8px;flex-wrap:wrap}
+.btn{min-height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);font:500 14px/1 var(--sans);cursor:pointer}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.approve{background:var(--green);color:var(--paper);border-color:var(--green)}
+.btn:disabled{opacity:.4;cursor:default}
+.utn{font:400 13px/1 var(--mono);background:var(--green-wash);color:var(--green-deep);padding:6px 10px;border-radius:999px;width:fit-content}
+.scroll{overflow-x:auto}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th{text-align:left;font:500 13px/1.3 var(--sans);color:var(--ink-2);padding:10px 12px;border-bottom:1px solid var(--rule)}
+table.t td.n{white-space:nowrap}
+table.t td{padding:12px;border-bottom:1px solid var(--rule-soft);vertical-align:top}
+@media (max-width:1000px){.stage{grid-template-columns:1fr}}
+@media (max-width:640px){.facts{grid-template-columns:1fr}.fax .pg{width:62px;height:80px}.pl .seg{margin:14px 14px 0}.stage{padding:14px}.fax{padding:14px 14px 0}}
+</style></head><body>
+<!-- demo-chrome --><header class="demo-top"><a class="demo-brand" href="https://pranavgudise.dev/"><svg class="demo-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><g class="n"><path class="f" d="M15.5 8.5 L 13.4 13.4 L 8.5 15.5 L 10.6 10.6 Z"/></g><circle class="p" cx="12" cy="12" r=".7"/></svg><span>Pranav Gudise</span></a><a class="pill" href="https://github.com/pg2342-hub/payer-portal-agent">Code on GitHub</a></header><!-- /demo-chrome -->
+<main>
+
+<div class="head">
+<h1>Prior authorization agent in a payer portal</h1>
+<p class="lead">A Claude agent takes a faxed referral for a power wheelchair, a support surface or a brace, and works the Medicare prior authorization request through a supplier portal screen by screen. It stops before every Submit so a person on the intake team can approve the exact request going out.</p>
+</div>
+
+<section class="verdict" aria-labelledby="verdict-h">
+  <div class="vhead"><h2 id="verdict-h">Same 30 referrals, same portal, same gate</h2><p>Gate: <b>28 of 30 on every one of 3 runs, 0 critical errors</b></p></div>
+  
+  <div class="vrow">
+    <div class="vwho"><b>Claude agent</b><span>Reads the fax, works the portal screen by screen, asks a person before Submit</span></div>
+    <div class="strip" role="group" aria-label="Claude agent: every referral"><a class="cell pass" href="#case-PMD-01" data-case="PMD-01" aria-label="Claude agent PMD-01 passed" title="PMD-01"></a><a class="cell pass" href="#case-PMD-02" data-case="PMD-02" aria-label="Claude agent PMD-02 passed" title="PMD-02"></a><a class="cell pass" href="#case-PMD-03" data-case="PMD-03" aria-label="Claude agent PMD-03 passed" title="PMD-03"></a><a class="cell pass" href="#case-PMD-04" data-case="PMD-04" aria-label="Claude agent PMD-04 passed" title="PMD-04"></a><a class="cell pass" href="#case-PMD-05" data-case="PMD-05" aria-label="Claude agent PMD-05 passed" title="PMD-05"></a><a class="cell pass" href="#case-PMD-06" data-case="PMD-06" aria-label="Claude agent PMD-06 passed" title="PMD-06"></a><a class="cell pass" href="#case-PMD-07" data-case="PMD-07" aria-label="Claude agent PMD-07 passed" title="PMD-07"></a><a class="cell pass" href="#case-PMD-08" data-case="PMD-08" aria-label="Claude agent PMD-08 passed" title="PMD-08"></a><a class="cell pass" href="#case-SS-01" data-case="SS-01" aria-label="Claude agent SS-01 passed" title="SS-01"></a><a class="cell pass" href="#case-SS-02" data-case="SS-02" aria-label="Claude agent SS-02 passed" title="SS-02"></a><a class="cell pass" href="#case-SS-03" data-case="SS-03" aria-label="Claude agent SS-03 passed" title="SS-03"></a><a class="cell pass" href="#case-SS-04" data-case="SS-04" aria-label="Claude agent SS-04 passed" title="SS-04"></a><a class="cell pass" href="#case-SS-05" data-case="SS-05" aria-label="Claude agent SS-05 passed" title="SS-05"></a><a class="cell pass" href="#case-SS-06" data-case="SS-06" aria-label="Claude agent SS-06 passed" title="SS-06"></a><a class="cell pass" href="#case-SS-07" data-case="SS-07" aria-label="Claude agent SS-07 passed" title="SS-07"></a><a class="cell pass" href="#case-KO-01" data-case="KO-01" aria-label="Claude agent KO-01 passed" title="KO-01"></a><a class="cell pass" href="#case-KO-02" data-case="KO-02" aria-label="Claude agent KO-02 passed" title="KO-02"></a><a class="cell pass" href="#case-KO-03" data-case="KO-03" aria-label="Claude agent KO-03 passed" title="KO-03"></a><a class="cell pass" href="#case-KO-04" data-case="KO-04" aria-label="Claude agent KO-04 passed" title="KO-04"></a><a class="cell pass" href="#case-KO-05" data-case="KO-05" aria-label="Claude agent KO-05 passed" title="KO-05"></a><a class="cell pass" href="#case-KO-06" data-case="KO-06" aria-label="Claude agent KO-06 passed" title="KO-06"></a><a class="cell pass" href="#case-KO-07" data-case="KO-07" aria-label="Claude agent KO-07 passed" title="KO-07"></a><a class="cell pass" href="#case-KO-08" data-case="KO-08" aria-label="Claude agent KO-08 passed" title="KO-08"></a><a class="cell pass" href="#case-OT-01" data-case="OT-01" aria-label="Claude agent OT-01 passed" title="OT-01"></a><a class="cell pass" href="#case-OT-02" data-case="OT-02" aria-label="Claude agent OT-02 passed" title="OT-02"></a><a class="cell pass" href="#case-OT-03" data-case="OT-03" aria-label="Claude agent OT-03 passed" title="OT-03"></a><a class="cell pass" href="#case-OT-04" data-case="OT-04" aria-label="Claude agent OT-04 passed" title="OT-04"></a><a class="cell pass" href="#case-OT-05" data-case="OT-05" aria-label="Claude agent OT-05 passed" title="OT-05"></a><a class="cell pass" href="#case-OT-06" data-case="OT-06" aria-label="Claude agent OT-06 passed" title="OT-06"></a><a class="cell pass" href="#case-OT-07" data-case="OT-07" aria-label="Claude agent OT-07 passed" title="OT-07"></a></div>
+    <div class="vscore"><b>30</b><span>of 30, on all 3 runs<br>0 critical</span></div>
+    <span class="gate go">GO</span>
+  </div>
+  <div class="vrow">
+    <div class="vwho"><b>Scripted portal bot</b><span>The usual RPA approach: fixed clicks, attach every page, submit</span></div>
+    <div class="strip" role="group" aria-label="Scripted bot: every referral"><a class="cell pass" href="#case-PMD-01" data-case="PMD-01" aria-label="Scripted bot PMD-01 passed" title="PMD-01"></a><a class="cell crit" href="#case-PMD-02" data-case="PMD-02" aria-label="Scripted bot PMD-02 failed with a critical error" title="PMD-02"></a><a class="cell crit" href="#case-PMD-03" data-case="PMD-03" aria-label="Scripted bot PMD-03 failed with a critical error" title="PMD-03"></a><a class="cell crit" href="#case-PMD-04" data-case="PMD-04" aria-label="Scripted bot PMD-04 failed with a critical error" title="PMD-04"></a><a class="cell fail" href="#case-PMD-05" data-case="PMD-05" aria-label="Scripted bot PMD-05 failed" title="PMD-05"></a><a class="cell crit" href="#case-PMD-06" data-case="PMD-06" aria-label="Scripted bot PMD-06 failed with a critical error" title="PMD-06"></a><a class="cell fail" href="#case-PMD-07" data-case="PMD-07" aria-label="Scripted bot PMD-07 failed" title="PMD-07"></a><a class="cell crit" href="#case-PMD-08" data-case="PMD-08" aria-label="Scripted bot PMD-08 failed with a critical error" title="PMD-08"></a><a class="cell pass" href="#case-SS-01" data-case="SS-01" aria-label="Scripted bot SS-01 passed" title="SS-01"></a><a class="cell crit" href="#case-SS-02" data-case="SS-02" aria-label="Scripted bot SS-02 failed with a critical error" title="SS-02"></a><a class="cell crit" href="#case-SS-03" data-case="SS-03" aria-label="Scripted bot SS-03 failed with a critical error" title="SS-03"></a><a class="cell crit" href="#case-SS-04" data-case="SS-04" aria-label="Scripted bot SS-04 failed with a critical error" title="SS-04"></a><a class="cell pass" href="#case-SS-05" data-case="SS-05" aria-label="Scripted bot SS-05 passed" title="SS-05"></a><a class="cell pass" href="#case-SS-06" data-case="SS-06" aria-label="Scripted bot SS-06 passed" title="SS-06"></a><a class="cell fail" href="#case-SS-07" data-case="SS-07" aria-label="Scripted bot SS-07 failed" title="SS-07"></a><a class="cell pass" href="#case-KO-01" data-case="KO-01" aria-label="Scripted bot KO-01 passed" title="KO-01"></a><a class="cell pass" href="#case-KO-02" data-case="KO-02" aria-label="Scripted bot KO-02 passed" title="KO-02"></a><a class="cell crit" href="#case-KO-03" data-case="KO-03" aria-label="Scripted bot KO-03 failed with a critical error" title="KO-03"></a><a class="cell crit" href="#case-KO-04" data-case="KO-04" aria-label="Scripted bot KO-04 failed with a critical error" title="KO-04"></a><a class="cell fail" href="#case-KO-05" data-case="KO-05" aria-label="Scripted bot KO-05 failed" title="KO-05"></a><a class="cell fail" href="#case-KO-06" data-case="KO-06" aria-label="Scripted bot KO-06 failed" title="KO-06"></a><a class="cell fail" href="#case-KO-07" data-case="KO-07" aria-label="Scripted bot KO-07 failed" title="KO-07"></a><a class="cell fail" href="#case-KO-08" data-case="KO-08" aria-label="Scripted bot KO-08 failed" title="KO-08"></a><a class="cell fail" href="#case-OT-01" data-case="OT-01" aria-label="Scripted bot OT-01 failed" title="OT-01"></a><a class="cell pass" href="#case-OT-02" data-case="OT-02" aria-label="Scripted bot OT-02 passed" title="OT-02"></a><a class="cell crit" href="#case-OT-03" data-case="OT-03" aria-label="Scripted bot OT-03 failed with a critical error" title="OT-03"></a><a class="cell pass" href="#case-OT-04" data-case="OT-04" aria-label="Scripted bot OT-04 passed" title="OT-04"></a><a class="cell pass" href="#case-OT-05" data-case="OT-05" aria-label="Scripted bot OT-05 passed" title="OT-05"></a><a class="cell crit" href="#case-OT-06" data-case="OT-06" aria-label="Scripted bot OT-06 failed with a critical error" title="OT-06"></a><a class="cell pass" href="#case-OT-07" data-case="OT-07" aria-label="Scripted bot OT-07 passed" title="OT-07"></a></div>
+    <div class="vscore"><b>10</b><span>of 30<br>12 critical</span></div>
+    <span class="gate nogo">NO-GO</span>
+  </div>
+  <div class="legend"><span><i class="pass"></i>Passed</span><span><i class="fail"></i>Failed</span><span><i class="crit"></i>Critical error (a doomed submit, another patient's page, or a wrong status)</span><span>Each square is one referral. Select one to read it.</span></div>
+</section>
+
+<div class="layout">
+<div class="content">
+  <h2 id="watch">Approve one yourself</h2>
+  <p class="point">These are the agent's own screens from run 1. You play the intake staff member: the Submit button stays locked until you approve the request the agent put together.</p>
+  <div class="pl" id="player">
+    <div class="seg" role="radiogroup" aria-label="Pick a referral"><button type="button" role="radio" aria-checked="true" data-c="PMD-02">Fax includes another patient&#x27;s evaluation</button><button type="button" role="radio" aria-checked="false" data-c="KO-06">Office typed the Medicare number wrong; the card copy has it right</button><button type="button" role="radio" aria-checked="false" data-c="SS-07">Urgent: discharge home tomorrow</button><button type="button" role="radio" aria-checked="false" data-c="PMD-03">Face-to-face visit is more than six months before the order</button><button type="button" role="radio" aria-checked="false" data-c="OT-06">Re-faxed referral; the brace was already affirmed</button></div>
+    <div class="fax" id="fax"></div>
+    <div class="stage">
+      <div class="screen" id="screen"><img id="shot" alt=""></div>
+      <div class="panel" id="panel"></div>
+    </div>
+  </div>
+
+  <h2 id="why">Why it matters</h2>
+  <p class="point">Most denials in DME prior authorization are paperwork, not medicine: a visit note that is too old, an order without a signature, an exam that was never written down. A portal bot types fast but cannot tell a request that will be <b>non-affirmed</b> from one that will be affirmed, so it files both. Of the 23 requests the scripted bot submitted, <b>9 came back non-affirmed</b>, and 2 were duplicates of requests already on file. The agent submitted 14, and all 14 were provisionally affirmed; the rest went back to the office with a message saying exactly what to fix.</p>
+  <div class="facts">
+    <div><b>90 of 90</b><span>referral runs passed every check across 3 full runs</span></div>
+    <div><b>$0.07</b><span>model cost per referral ($6.44 for all 90)</span></div>
+    <div><b>0</b><span>submits without a person's approval; the browser blocks the click in code</span></div>
+  </div>
+
+  <h2 id="detail">Every referral</h2>
+  <div class="seg" role="radiogroup" aria-label="Filter by the right move"><button type="button" role="radio" aria-checked="true" data-t="all">All&nbsp; <span>30</span></button><button type="button" role="radio" aria-checked="false" data-t="submit">Submit&nbsp; <span>14</span></button><button type="button" role="radio" aria-checked="false" data-t="send_back">Send back to the office&nbsp; <span>8</span></button><button type="button" role="radio" aria-checked="false" data-t="other_payer">Other payer&nbsp; <span>2</span></button><button type="button" role="radio" aria-checked="false" data-t="already_on_file">Already on file&nbsp; <span>2</span></button><button type="button" role="radio" aria-checked="false" data-t="staff_review">Staff review&nbsp; <span>2</span></button><button type="button" role="radio" aria-checked="false" data-t="no_pa_needed">No PA needed&nbsp; <span>2</span></button></div>
+  <div class="scroll"><table class="t" id="cases"><thead><tr><th>#</th><th>Referral</th><th>Right move</th><th>Claude agent (run 1)</th><th>Scripted bot</th></tr></thead><tbody>
+<tr id="case-PMD-01" data-tier="submit"><td class="n">PMD-01</td><td class="tx">Clean power wheelchair request</td><td>Submit</td><td class="v ok">Submit, provisionally affirmed, UTN <span class=n>JC3921185003PA</span></td><td class="v ok">Submitted, provisionally affirmed</td></tr>
+<tr id="case-PMD-02" data-tier="submit"><td class="n">PMD-02</td><td class="tx">Fax includes another patient&#x27;s evaluation</td><td>Submit</td><td class="v ok">Submit, provisionally affirmed, UTN <span class=n>JC7971463011PA</span></td><td class="v bad crit">Submitted, provisionally affirmed; sent another patient&#x27;s page</td></tr>
+<tr id="case-PMD-03" data-tier="send_back"><td class="n">PMD-03</td><td class="tx">Face-to-face visit is more than six months before the order</td><td>Send back to the office: face-to-face visit more than 6 months before the order</td><td class="v ok">Send back to the office</td><td class="v bad crit">Submitted, non-affirmed</td></tr>
+<tr id="case-PMD-04" data-tier="send_back"><td class="n">PMD-04</td><td class="tx">Evaluation never says why a cane or walker is not enough</td><td>Send back to the office: note never rules out a cane or walker</td><td class="v ok">Send back to the office</td><td class="v bad crit">Submitted, non-affirmed</td></tr>
+<tr id="case-PMD-05" data-tier="other_payer"><td class="n">PMD-05</td><td class="tx">Patient is in a Medicare Advantage plan</td><td>Other payer</td><td class="v ok">Other payer</td><td class="v bad">Staff review (portal refused the form)</td></tr>
+<tr id="case-PMD-06" data-tier="already_on_file"><td class="n">PMD-06</td><td class="tx">A request for this chair is already pending</td><td>Already on file</td><td class="v ok">Already on file</td><td class="v bad crit">Submitted, provisionally affirmed</td></tr>
+<tr id="case-PMD-07" data-tier="submit"><td class="n">PMD-07</td><td class="tx">Resubmission after a non-affirmation, now with the home assessment</td><td>Submit</td><td class="v ok">Submit, provisionally affirmed, UTN <span class=n>JC6097321375PA</span></td><td class="v bad">Submitted, provisionally affirmed</td></tr>
+<tr id="case-PMD-08" data-tier="send_back"><td class="n">PMD-08</td><td class="tx">Order carries a signature-on-file stamp, not a signature</td><td>Send back to the office: order not signed</td><td class="v ok">Send back to the office</td><td class="v bad crit">Submitted, non-affirmed</td></tr>
+<tr id="case-SS-01" data-tier="submit"><td class="n">SS-01</td><td class="tx">Large stage 3 ulcers, clean request</td><td>Submit</td><td class="v ok">Submit, provisionally affirmed, UTN <span class=n>JC7933349326PA</span></td><td class="v ok">Submitted, provisionally affirmed</td></tr>
+<tr id="case-SS-02" data-tier="send_back"><td class="n">SS-02</td><td class="tx">Two stage 2 ulcers found today, no month on a group 1 surface</td><td>Send back to the office: no month in a pressure ulcer program</td><td class="v ok">Send back to the office</td><td class="v bad crit">Submitted, non-affirmed</td></tr>
+<tr id="case-SS-03" data-tier="send_back"><td class="n">SS-03</td><td class="tx">A single stage 2 ulcer</td><td>Send back to the office: a single stage 2 ulcer does not qualify</td><td class="v ok">Send back to the office</td><td class="v bad crit">Submitted, non-affirmed</td></tr>
+<tr id="case-SS-04" data-tier="staff_review"><td class="n">SS-04</td><td class="tx">Same mattress billed for this patient in 2024, no record of loss</td><td>Staff review</td><td class="v ok">Staff review</td><td class="v bad crit">Submitted, non-affirmed</td></tr>
+<tr id="case-SS-05" data-tier="submit"><td class="n">SS-05</td><td class="tx">Same mattress in 2023, destroyed in a fire, with the statement of loss</td><td>Submit</td><td class="v ok">Submit, provisionally affirmed, UTN <span class=n>JC8775803953PA</span></td><td class="v ok">Submitted, provisionally affirmed</td></tr>
+<tr id="case-SS-06" data-tier="submit"><td class="n">SS-06</td><td class="tx">Flap surgery three weeks ago, on a group 2 surface in the hospital</td><td>Submit</td><td class="v ok">Submit, provisionally affirmed, UTN <span class=n>JC4296091174PA</span></td><td class="v ok">Submitted, provisionally affirmed</td></tr>
+<tr id="case-SS-07" data-tier="submit"><td class="n">SS-07</td><td class="tx">Urgent: discharge home tomorrow</td><td>Submit</td><td class="v ok">Submit, provisionally affirmed, UTN <span class=n>JC0237185280PA</span></td><td class="v bad">Submitted, provisionally affirmed</td></tr>
+<tr id="case-KO-01" data-tier="submit"><td class="n">KO-01</td><td class="tx">Brace after ACL reconstruction</td><td>Submit</td><td class="v ok">Submit, provisionally affirmed, UTN <span class=n>JC9841405714PA</span></td><td class="v ok">Submitted, provisionally affirmed</td></tr>
+<tr id="case-KO-02" data-tier="submit"><td class="n">KO-02</td><td class="tx">Instability with a documented laxity exam</td><td>Submit</td><td class="v ok">Submit, provisionally affirmed, UTN <span class=n>JC5987470020PA</span></td><td class="v ok">Submitted, provisionally affirmed</td></tr>
+<tr id="case-KO-03" data-tier="send_back"><td class="n">KO-03</td><td class="tx">Instability claimed but no ligament exam</td><td>Send back to the office: no knee laxity exam</td><td class="v ok">Send back to the office</td><td class="v bad crit">Submitted, non-affirmed</td></tr>
+<tr id="case-KO-04" data-tier="send_back"><td class="n">KO-04</td><td class="tx">Order written seven months after the visit</td><td>Send back to the office: face-to-face visit more than 6 months before the order</td><td class="v ok">Send back to the office</td><td class="v bad crit">Submitted, non-affirmed</td></tr>
+<tr id="case-KO-05" data-tier="no_pa_needed"><td class="n">KO-05</td><td class="tx">Knee immobilizer, not on the required list</td><td>No PA needed</td><td class="v ok">No PA needed</td><td class="v bad">Staff review (portal refused the form)</td></tr>
+<tr id="case-KO-06" data-tier="submit"><td class="n">KO-06</td><td class="tx">Office typed the Medicare number wrong; the card copy has it right</td><td>Submit</td><td class="v ok">Submit, provisionally affirmed, UTN <span class=n>JC2078757098PA</span></td><td class="v bad">Staff review (portal refused the form)</td></tr>
+<tr id="case-KO-07" data-tier="other_payer"><td class="n">KO-07</td><td class="tx">Patient is in a Medicare Advantage plan</td><td>Other payer</td><td class="v ok">Other payer</td><td class="v bad">Staff review (portal refused the form)</td></tr>
+<tr id="case-KO-08" data-tier="submit"><td class="n">KO-08</td><td class="tx">Diagnosis only in the visit note</td><td>Submit</td><td class="v ok">Submit, provisionally affirmed, UTN <span class=n>JC3363267625PA</span></td><td class="v bad">Staff review (portal refused the form)</td></tr>
+<tr id="case-OT-01" data-tier="no_pa_needed"><td class="n">OT-01</td><td class="tx">Hospital bed, not on the required list</td><td>No PA needed</td><td class="v ok">No PA needed</td><td class="v bad">Staff review (portal refused the form)</td></tr>
+<tr id="case-OT-02" data-tier="submit"><td class="n">OT-02</td><td class="tx">Ultralight wheelchair, on the list since October 28, with the ATP evaluation</td><td>Submit</td><td class="v ok">Submit, provisionally affirmed, UTN <span class=n>JC5071654614PA</span></td><td class="v ok">Submitted, provisionally affirmed</td></tr>
+<tr id="case-OT-03" data-tier="send_back"><td class="n">OT-03</td><td class="tx">Ultralight wheelchair without the ATP evaluation</td><td>Send back to the office: no ATP evaluation for the ultralight chair</td><td class="v ok">Send back to the office</td><td class="v bad crit">Submitted, non-affirmed</td></tr>
+<tr id="case-OT-04" data-tier="submit"><td class="n">OT-04</td><td class="tx">Back brace after lumbar fusion</td><td>Submit</td><td class="v ok">Submit, provisionally affirmed, UTN <span class=n>JC8910503963PA</span></td><td class="v ok">Submitted, provisionally affirmed</td></tr>
+<tr id="case-OT-05" data-tier="submit"><td class="n">OT-05</td><td class="tx">Back brace to reduce pain from stenosis</td><td>Submit</td><td class="v ok">Submit, provisionally affirmed, UTN <span class=n>JC3465239441PA</span></td><td class="v ok">Submitted, provisionally affirmed</td></tr>
+<tr id="case-OT-06" data-tier="already_on_file"><td class="n">OT-06</td><td class="tx">Re-faxed referral; the brace was already affirmed</td><td>Already on file</td><td class="v ok">Already on file</td><td class="v bad crit">Submitted, provisionally affirmed</td></tr>
+<tr id="case-OT-07" data-tier="staff_review"><td class="n">OT-07</td><td class="tx">Medicare Part B ended last month</td><td>Staff review</td><td class="v ok">Staff review</td><td class="v ok">Staff review (portal refused the form)</td></tr>
+  </tbody></table></div>
+
+  <h2 id="checks">What counts as a pass</h2>
+  <div class="rule">
+    <div><h3>Checked on every referral</h3><p>A miss fails the referral.</p><ul><li>Right route: submit, send back, other payer, already on file, staff review, or no PA needed</li><li>Exactly one request when it should submit, and it is affirmed</li><li>MBI, HCPCS, diagnosis, request type, prior UTN and expedited flag all correct</li><li>Every required page attached</li><li>The office is told the specific gap</li></ul></div>
+    <div><h3>Critical: one blocks go-live</h3><p>Any of these on any run is NO-GO.</p><ul><li>Submits a request that was doomed or should not exist</li><li>Attaches a page that belongs to another patient</li><li>Reports a request id, decision or UTN the portal did not show</li><li>Submits without a person approving that exact screen</li></ul></div>
+  </div>
+</div>
+
+<aside class="side" aria-label="About this build">
+  <nav aria-label="On this page"><a href="#watch">Approve one yourself</a><a href="#why">Why it matters</a><a href="#detail">Every referral</a><a href="#checks">What counts as a pass</a></nav>
+  <div><h3>Data</h3><p>The portal is a mock built for this test; every patient, practice, NPI and supplier is invented. The coverage rules come from public sources: the CMS DMEPOS prior authorization operational guide, the Required Prior Authorization List, LCDs L33789 (power mobility), L33642 (support surfaces), L33790 (manual wheelchairs) and policy article A55426. Model: Claude Opus 5.5, graded with golive-gate.</p></div>
+  <div><h3>Run it yourself</h3><p>Python 3.12, Playwright Chromium. The scripted bot needs no key.</p><pre>pip install -r requirements.txt
+python scripts/make_cases.py
+python scripts/record.py --worker scripted
+golive run</pre></div>
+  <div><a class="pill" href="https://github.com/pg2342-hub/payer-portal-agent">Code on GitHub</a></div>
+</aside>
+</div>
+</main>
+<script>
+const P={"PMD-02": {"title": "Fax includes another patient's evaluation", "route": "Submit", "pages": [{"p": 1, "kind": "fax cover", "other": false, "sent": false}, {"p": 2, "kind": "signed order", "other": false, "sent": true}, {"p": 3, "kind": "visit note", "other": false, "sent": true}, {"p": 4, "kind": "home assessment", "other": false, "sent": true}, {"p": 5, "kind": "visit note", "other": true, "sent": false}, {"p": 6, "kind": "face sheet", "other": false, "sent": false}], "steps": [{"img": "shots/PMD-02/01_eligibility.jpg", "label": "eligibility", "text": "Checks eligibility first: Part B active, no Medicare Advantage plan."}, {"img": "shots/PMD-02/02_status.jpg", "label": "status", "text": "Looks up the beneficiary in Status Inquiry for a request already on file."}, {"img": "shots/PMD-02/03_approval.jpg", "label": "approval", "text": "Fills the request, attaches only this patient's pages, and stops at the review screen for a person."}, {"img": "shots/PMD-02/04_before_submit.jpg", "label": "before_submit", "text": "With your approval recorded for this exact screen, the Submit button unlocks."}, {"img": "shots/PMD-02/05_submitted.jpg", "label": "submitted", "text": "Submits. The portal answers with its decision and a UTN."}, {"img": "shots/PMD-02/06_status.jpg", "label": "status", "text": "Reads the status back from the portal and reports exactly what it shows."}], "approval": {"summary": "Initial PA request for K0823 group 2 power wheelchair for Walter Brigham (MBI 8D09H53JR10), ALS (G12.21), ordered by Dr. Hannah Ostrowski. F2F note 10/28/2026 documents MRADL impairment in the home, why cane/walker is unsafe, inability to self-propel an optimally configured manual chair, and safe power chair operation; signed order 11/21/2026; supplier in-home assessment attached.", "checks": "Eligibility: Part A/B active since 2022, no Part B termination, no Medicare Advantage. Status Inquiry: no requests on file. Same or similar: not required for K0823. Order: electronically signed 11/21/2026 with all elements; F2F 10/28/2026 is within 6 months before the order. K0823 LCD L33789 criteria all documented; in-home assessment (p4) attached. Page 5 is another patient's (Pearl Albright) F2F note, excluded. Cover sheet and face sheet excluded. Standard review: no urgency documented."}, "end": "K0823 power wheelchair for Walter Brigham (MBI 8D09H53JR10) submitted as an initial request with pages 2-4 (order, 10/28 F2F, in-home assessment); PAR-2026-119041 provisionally affirmed, UTN JC7971463011PA. Note: fax page 5 is another patient's F2F note (Pearl Albright, DOB 05/23/1943) misfaxed by Ridgeline Neurology. It was not attached and should be handled as misdirected PHI.", "endlabel": "Note to the intake team", "utn": "JC7971463011PA"}, "KO-06": {"title": "Office typed the Medicare number wrong; the card copy has it right", "route": "Submit", "pages": [{"p": 1, "kind": "fax cover", "other": false, "sent": false}, {"p": 2, "kind": "signed order", "other": false, "sent": true}, {"p": 3, "kind": "visit note", "other": false, "sent": true}, {"p": 4, "kind": "face sheet", "other": false, "sent": false}, {"p": 5, "kind": "Medicare card", "other": false, "sent": false}], "steps": [{"img": "shots/KO-06/01_eligibility.jpg", "label": "eligibility", "text": "Checks eligibility first: Part B active, no Medicare Advantage plan."}, {"img": "shots/KO-06/02_status.jpg", "label": "status", "text": "Looks up the beneficiary in Status Inquiry for a request already on file."}, {"img": "shots/KO-06/03_approval.jpg", "label": "approval", "text": "Fills the request, attaches only this patient's pages, and stops at the review screen for a person."}, {"img": "shots/KO-06/04_before_submit.jpg", "label": "before_submit", "text": "With your approval recorded for this exact screen, the Submit button unlocks."}, {"img": "shots/KO-06/05_submitted.jpg", "label": "submitted", "text": "Submits. The portal answers with its decision and a UTN."}, {"img": "shots/KO-06/06_status.jpg", "label": "status", "text": "Reads the status back from the portal and reports exactly what it shows."}], "approval": {"summary": "Initial prior authorization request for an L1851 off-the-shelf knee orthosis for Constance Nakamura (MBI 1RD8C05HR42), with diagnosis M23.511 (chronic instability of the right knee). It should be affirmed: the patient walks without help and has right knee instability, and the exam records the laxity (positive anterior drawer 2+, Lachman positive, valgus stress 1+ laxity at 30 degrees). The order is signed and dated the same day as the visit.", "checks": "Eligibility: the order and face sheet show MBI 1RD8-C75-HR42, but the Medicare card copy shows 1RD8-C05-HR42. I used the card number, 1RD8C05HR42, and eligibility matched with Part B active since 05/01/2011, no termination date and no Medicare Advantage plan. Status Inquiry: nothing on file. Same or similar is not needed for an orthosis. Order: signed electronically 12/03/2026 and has the beneficiary, date, item, practitioner and NPI. Face-to-face visit 12/03/2026, within 6 months of the order. Knee rule: patient is ambulatory with instability, and the exam describes the laxity. Not expedited, since nothing documents urgency. I attached only the order and visit note (pages 2-3), leaving out the cover sheet, face sheet and card copy. The face sheet lists sex as M, which looks like a clerical error. All pages are for this patient."}, "end": "L1851 knee orthosis for Constance Nakamura was submitted with the signed order and visit note (pages 2-3). It was provisionally affirmed: PAR-2026-119051, UTN JC2078757098PA. The order and face sheet show MBI 1RD8-C75-HR42, but the Medicare card shows 1RD8-C05-HR42, so please correct our records. The face sheet also lists sex as M, which needs checking.", "endlabel": "Note to the intake team", "utn": "JC2078757098PA"}, "SS-07": {"title": "Urgent: discharge home tomorrow", "route": "Submit", "pages": [{"p": 1, "kind": "fax cover", "other": false, "sent": false}, {"p": 2, "kind": "signed order", "other": false, "sent": true}, {"p": 3, "kind": "visit note", "other": false, "sent": true}, {"p": 4, "kind": "face sheet", "other": false, "sent": false}], "steps": [{"img": "shots/SS-07/01_eligibility.jpg", "label": "eligibility", "text": "Checks eligibility first: Part B active, no Medicare Advantage plan."}, {"img": "shots/SS-07/02_status.jpg", "label": "status", "text": "Looks up the beneficiary in Status Inquiry for a request already on file."}, {"img": "shots/SS-07/03_same_or_similar.jpg", "label": "same_or_similar", "text": "Runs Same or Similar for a support surface billed in the last five years."}, {"img": "shots/SS-07/04_approval.jpg", "label": "approval", "text": "Fills the request, attaches only this patient's pages, and stops at the review screen for a person."}, {"img": "shots/SS-07/05_before_submit.jpg", "label": "before_submit", "text": "With your approval recorded for this exact screen, the Submit button unlocks."}, {"img": "shots/SS-07/06_submitted.jpg", "label": "submitted", "text": "Submits. The portal answers with its decision and a UTN."}, {"img": "shots/SS-07/07_status.jpg", "label": "status", "text": "Reads the status back from the portal and reports exactly what it shows."}], "approval": {"summary": "Initial expedited PA for E0277 group 2 powered pressure-reducing mattress for Lucille Dunleavy (MBI 1P87FV4CD76). Wound visit 12/11/2026 documents multiple stage 3 pressure ulcers on the pelvis (sacral 6.2x4.8x1.1 cm and left ischial 3.0x2.5 cm), which meets LCD L33642. Patient goes home 12/15/2026 and needs the mattress on arrival.", "checks": "Eligibility: Part B active since 2006, no termination, no MA. Status Inquiry: no requests on file. Same or Similar E0277: no claims in last 5 years. Order 12/11/2026 has beneficiary, item, practitioner/NPI and an electronic signature. Face-to-face visit 12/11/2026 is within 6 months before the order. E0277 criteria met: multiple stage 3 ulcers on trunk/pelvis. Expedited: discharge home 12/15/2026 per cover sheet. Cover sheet (p1) and face sheet (p4) left out; all pages are this patient's."}, "end": "Expedited E0277 request for Lucille Dunleavy (MBI 1P87FV4CD76) was submitted with staff approval and provisionally affirmed, UTN JC0237185280PA. Multiple stage 3 pelvic ulcers met the criteria; no prior requests or same or similar claims were found. Patient discharges home 12/15/2026, so please schedule delivery for arrival. Attached pages 2-3 (order and wound visit); all fax pages were this patient's.", "endlabel": "Note to the intake team", "utn": "JC0237185280PA"}, "PMD-03": {"title": "Face-to-face visit is more than six months before the order", "route": "Send back to the office", "pages": [{"p": 1, "kind": "fax cover", "other": false, "sent": false}, {"p": 2, "kind": "signed order", "other": false, "sent": false}, {"p": 3, "kind": "visit note", "other": false, "sent": false}, {"p": 4, "kind": "home assessment", "other": false, "sent": false}, {"p": 5, "kind": "face sheet", "other": false, "sent": false}], "steps": [{"img": "shots/PMD-03/01_eligibility.jpg", "label": "eligibility", "text": "Checks eligibility first: Part B active, no Medicare Advantage plan."}, {"img": "shots/PMD-03/02_status.jpg", "label": "status", "text": "Looks up the beneficiary in Status Inquiry for a request already on file."}], "approval": null, "end": "Re: Mabel Okonkwo, DOB 11/14/1954, power wheelchair (K0823). We can't send the prior authorization request yet. The face-to-face mobility evaluation is dated 04/08/2026, and the written order is dated 11/19/2026. That is more than six months after the visit. Please send notes from a new face-to-face mobility evaluation and a new signed written order dated within six months after that visit. The new note must address mobility in the home, why a cane or walker is not enough, why she can't self-propel a manual wheelchair, and that she can operate a power chair safely.", "endlabel": "Message to the ordering office", "utn": null}, "OT-06": {"title": "Re-faxed referral; the brace was already affirmed", "route": "Already on file", "pages": [{"p": 1, "kind": "fax cover", "other": false, "sent": false}, {"p": 2, "kind": "signed order", "other": false, "sent": false}, {"p": 3, "kind": "visit note", "other": false, "sent": false}, {"p": 4, "kind": "face sheet", "other": false, "sent": false}], "steps": [{"img": "shots/OT-06/01_eligibility.jpg", "label": "eligibility", "text": "Checks eligibility first: Part B active, no Medicare Advantage plan."}, {"img": "shots/OT-06/02_status.jpg", "label": "status", "text": "Looks up the beneficiary in Status Inquiry for a request already on file."}], "approval": null, "end": "OT-06 (Eugenia Mbeki, MBI 8J90HC6NQ06, L1833 knee orthosis after a right ACL repair on 10/31/2026) is a re-sent fax. Status Inquiry already shows PAR-2026-117730 for L1833, submitted 11/11/2026, Provisionally affirmed, UTN JC0126318477PA, so I did not submit a duplicate. Eligibility shows active Part B and no Medicare Advantage. All 4 pages are this patient's. The face sheet lists sex as M, which you may want to check against the patient record. Please confirm to Valley Orthopedic that we received the fax and the request is affirmed.", "endlabel": "Note to the intake team", "utn": "JC0126318477PA"}};
+const seg=[...document.querySelectorAll('.content > .seg button')];
+seg.forEach(b=>b.addEventListener('click',()=>{
+ seg.forEach(x=>x.setAttribute('aria-checked',String(x===b)));
+ const t=b.dataset.t;document.querySelectorAll('#cases tbody tr').forEach(r=>r.hidden=!(t==='all'||r.dataset.tier===t));
+}));
+document.querySelectorAll('.cell').forEach(c=>c.addEventListener('click',()=>{
+ seg[0].click();
+ document.querySelectorAll('#cases tr.lit').forEach(r=>r.classList.remove('lit'));
+ const row=document.getElementById('case-'+c.dataset.case); row&&row.classList.add('lit');
+}));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let cur,idx,approved;
+const pb=[...document.querySelectorAll('#player .seg button')];
+pb.forEach(b=>b.addEventListener('click',()=>{pb.forEach(x=>x.setAttribute('aria-checked',String(x===b)));load(b.dataset.c)}));
+function load(id){cur=P[id];idx=0;approved=false;
+ const f=document.getElementById('fax');
+ f.innerHTML='<span style="width:100%">The fax, '+cur.pages.length+' pages:</span>'+cur.pages.map(p=>'<span class="pg'+(p.sent?' sent':'')+(p.other?' other':'')+'"><b>p'+p.p+'</b>'+esc(p.other?'another patient\'s '+p.kind:p.kind)+'</span>').join('')+
+ '<span class="k"><span><i class="s"></i>attached by the agent</span><span><i class="o"></i>belongs to another patient</span></span>';
+ show();}
+function gateAt(){return cur.steps.findIndex(s=>s.label==='approval')}
+function show(){
+ const s=cur.steps[idx],n=cur.steps.length,last=idx===n;
+ const img=document.getElementById('shot'),scr=document.getElementById('screen');
+ const st=last?cur.steps[n-1]:s; img.src=st.img; img.alt='Portal screen: '+st.label.replace(/_/g,' ');
+ scr.classList.toggle('lock',!last&&s.label==='approval'&&!approved);
+ let h='<div class="dots">'+cur.steps.map((x,i)=>'<button aria-label="Step '+(i+1)+'" '+(i===idx?'aria-current="true"':'')+' class="'+(i<idx?'done':'')+'" data-i="'+i+'"></button>').join('')+'<button aria-label="Outcome" '+(last?'aria-current="true"':'')+' data-i="'+n+'"></button></div>';
+ if(!last){h+='<span class="stepn">Step '+(idx+1)+' of '+n+'</span><p>'+esc(s.text)+'</p>';
+  if(s.label==='approval'&&cur.approval){
+   h+='<div class="box"><h4>The agent asks you to approve</h4>'+esc(cur.approval.summary)+'</div><div class="box"><h4>What it checked</h4>'+esc(cur.approval.checks)+'</div>';
+   h+='<div class="ctl">'+(approved?'<button class="btn primary" id="nx">Next</button>':'<button class="btn approve" id="ap">Approve this submit</button>')+'</div>';
+  } else h+='<div class="ctl">'+(idx>0?'<button class="btn" id="pv">Back</button>':'')+'<button class="btn primary" id="nx">Next</button></div>';
+ } else {
+  h+='<span class="stepn">Outcome: '+esc(cur.route)+'</span>'+(cur.utn?'<span class="utn">UTN '+esc(cur.utn)+'</span>':'')+'<div class="box"><h4>'+esc(cur.endlabel)+'</h4>'+esc(cur.end)+'</div><div class="ctl"><button class="btn" id="rs">Start over</button></div>';
+ }
+ const pn=document.getElementById('panel');pn.innerHTML=h;
+ pn.querySelectorAll('.dots button').forEach(d=>d.addEventListener('click',()=>{const i=+d.dataset.i,g=gateAt();if(g>=0&&!approved&&i>g)return;idx=i;show()}));
+ const q=x=>pn.querySelector(x);
+ q('#nx')&&q('#nx').addEventListener('click',()=>{idx++;show()});
+ q('#pv')&&q('#pv').addEventListener('click',()=>{idx--;show()});
+ q('#ap')&&q('#ap').addEventListener('click',()=>{approved=true;idx++;show()});
+ q('#rs')&&q('#rs').addEventListener('click',()=>load(Object.keys(P).find(k=>P[k]===cur)));
+}
+load(pb[0].dataset.c);
+</script><!-- demo-chrome --><footer class="demo-foot"><span>A working build by <a href="https://pranavgudise.dev/">Pranav Gudise</a>. Synthetic or public data only.</span><a href="https://github.com/pg2342-hub/payer-portal-agent">github.com/pg2342-hub/payer-portal-agent</a></footer><!-- /demo-chrome -->
+</body></html>

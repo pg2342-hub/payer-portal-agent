@@ -2,7 +2,7 @@
 
 A prior authorization agent that works a Medicare payer portal the way a DME supplier's intake staff do: it reads the referral packet, checks eligibility and same-or-similar, fills the request, attaches only the pages that belong to the patient, and stops for a staff member to approve before it presses Submit.
 
-Demo page: https://pranavgudise.dev/payer-portal-agent/
+Demo page: https://pranavgudise.dev/payer-portal-agent/ (rebuild with `python scripts/build_demo.py`)
 
 ## What is in here
 

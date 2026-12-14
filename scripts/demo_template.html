@@ -1,0 +1,237 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prior authorization agent in a payer portal</title>
+<meta name="description" content="A Claude agent works 30 Medicare DME prior authorization referrals in a mock payer portal: 30 of 30 on all three runs with a person approving every submit; a scripted portal bot passes 10.">
+<style>
+/* Shared demo layout, copied from the approved pilots. Keep it; add page-specific rules below it. */
+
+.head{padding:8px 0 0}
+.head h1{margin:40px 0 14px}
+.head .lead{max-width:38em}
+/* verdict: the same 25 cases under the same gate, one square per case */
+.verdict{margin:36px 0 0;border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;overflow:hidden}
+.vhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;padding:18px 24px;border-bottom:1px solid var(--rule)}
+.vhead h2{all:unset;font:300 22px/1.2 var(--serif)}
+.vhead p{margin:0;color:var(--ink-2);font-size:15px}
+.vhead p b{color:var(--ink)}
+.vrow,.arow{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 7.5em 5.5em;align-items:center;gap:20px;padding:22px 24px}
+.vrow+.vrow{border-top:1px solid var(--rule-soft)}
+.vwho b,.awho b{display:block;font:300 20px/1.2 var(--serif)}
+.vwho span,.awho span{display:block;color:var(--ink-2);font-size:14px;line-height:1.4;margin-top:4px}
+.strip{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:4px}
+.cell{display:block;aspect-ratio:1;border-radius:4px;border:1.5px solid transparent;transition:transform .2s var(--ease),box-shadow .2s}
+.cell.pass{background:var(--green)}
+.cell.fail{background:var(--paper);border-color:var(--ink)}
+.cell.crit{background:var(--ink)}
+.cell:hover,.cell:focus-visible,.cell.lit{transform:translateY(-3px);box-shadow:0 6px 12px -6px rgb(27 26 23/.5)}
+.vscore b{font:300 44px/1 var(--serif)}
+.vscore span{display:block;color:var(--ink-2);font-size:13px;line-height:1.35;margin-top:4px}
+.gate{justify-self:end;display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:0 14px;border-radius:999px;font:500 13px/1 var(--mono);letter-spacing:.06em}
+.gate.go{background:var(--green-wash);color:var(--green)}
+.gate.nogo{background:var(--ink);color:var(--paper)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;padding:14px 24px;border-top:1px solid var(--rule);color:var(--ink-2);font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:12px;height:12px;border-radius:3px;border:1.5px solid transparent}
+.legend .pass{background:var(--green)}.legend .fail{border-color:var(--ink)}.legend .crit{background:var(--ink)}
+/* page body: content and a side column */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:56px;align-items:start;margin-top:8px}
+.side{position:sticky;top:24px;margin-top:64px;display:grid;gap:22px;font-size:14px;color:var(--ink-2)}
+.side h3{margin:0 0 6px;font:500 13px/1.3 var(--sans);color:var(--ink)}
+.side p{margin:0}
+.side nav a{display:block;padding:5px 0;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--rule-soft)}
+.side nav a:hover{color:var(--ink)}
+.side pre{font-size:12px;margin:6px 0 0}
+.point{font-size:17px;max-width:40em;margin:0}
+.point b{font-weight:500}
+.seg{display:flex;width:fit-content;max-width:100%;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid var(--rule);border-radius:999px;margin:0 0 16px;background:#f7f7f5}
+.seg button{min-height:34px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font:500 14px/1 var(--sans);cursor:pointer}
+.seg button span{font-weight:400;opacity:.8}
+.seg button[aria-checked=true]{background:var(--ink);color:var(--paper)}
+.n{font-family:var(--mono);font-size:13px}
+.tag{font:400 12px/1 var(--mono);border:1px solid var(--rule);border-radius:999px;padding:4px 8px;white-space:nowrap}
+.tx{max-width:340px}.ch{font-size:13px;color:var(--ink-2);margin-top:4px}
+.v{white-space:nowrap;font-weight:500}
+.v.ok{color:var(--green)}
+.v.bad{white-space:normal;color:var(--ink)}
+.v.bad.crit::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--ink);margin-right:6px;vertical-align:1px}
+.why{font-weight:400;font-size:13px;color:var(--ink-2);margin-top:4px;max-width:240px}
+#cases tr.lit td{background:var(--green-wash)}
+#cases tr{scroll-margin-top:24px}
+.abl{border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;overflow:hidden}
+.arow{grid-template-columns:minmax(0,13em) minmax(0,1fr) 6.5em}
+.arow+.arow{border-top:1px solid var(--rule-soft)}
+.ascore{font:400 15px/1 var(--sans);color:var(--ink-2)}
+.ascore b{font:300 30px/1 var(--serif);color:var(--ink)}
+.ascore span{display:block;font-size:13px;margin-top:4px}
+.note{color:var(--ink-2);font-size:15px;max-width:44em;margin-top:14px}
+.rule{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rule div{border:1px solid var(--rule);border-radius:16px;padding:20px 22px;background:#f7f7f5}
+.rule div:last-child{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.rule h3{margin:0 0 6px;font:300 22px/1.2 var(--serif)}
+.rule p{margin:0 0 10px;font-size:15px;opacity:.85}
+.rule ul{margin:0;font-size:15px}
+.rule div:last-child li::marker{color:rgb(244 242 236/.6)}
+.sev{font:500 12px/1 var(--mono);padding:4px 8px;border-radius:999px;border:1px solid var(--rule)}
+.sev-critical{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.sev-low{color:var(--ink-2)}
+@media (max-width:1000px){
+ .layout{grid-template-columns:minmax(0,1fr);gap:0}
+ .side{position:static;margin-top:48px;order:2}
+ .vrow{grid-template-columns:minmax(0,1fr) auto;gap:14px 16px}
+ .vrow .strip{grid-column:1/-1;grid-row:2}
+ .vscore{grid-row:3}.vrow .gate{grid-row:3}
+ .arow{grid-template-columns:minmax(0,1fr) auto;gap:12px 16px}
+ .arow .strip{grid-column:1/-1;grid-row:2}
+ .ascore{grid-column:2;grid-row:1}
+ .rule{grid-template-columns:1fr}
+}
+@media (max-width:640px){.vrow,.arow{padding:18px}.vhead{padding:16px 18px}.strip{gap:3px}.tx{max-width:none}}
+@media (prefers-reduced-motion:reduce){.cell{transition:none}}
+
+/* ---- page-specific rules go here ---- */
+.content h2{margin-top:56px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0 0}
+.facts div{border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;padding:18px 20px}
+.facts b{display:block;font:300 34px/1 var(--serif);font-variant-numeric:tabular-nums}
+.facts span{display:block;color:var(--ink-2);font-size:14px;margin-top:8px;line-height:1.4}
+.pl{border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;overflow:hidden}
+.pl .seg{margin:16px 20px 0;background:var(--paper);border-radius:14px;width:auto}
+.pl .seg button{border-radius:10px;text-align:left;line-height:1.25;padding:8px 12px}
+.fax{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:16px 20px 0;font-size:13px;color:var(--ink-2)}
+.fax .pg{display:inline-flex;flex-direction:column;justify-content:space-between;width:74px;height:92px;padding:8px;border:1px solid var(--rule);border-radius:6px;background:var(--paper);font:400 11px/1.25 var(--sans);color:var(--ink-2)}
+.fax .pg b{font:400 11px/1 var(--mono);color:var(--ink)}
+.fax .pg.sent{border-color:var(--green);box-shadow:inset 0 0 0 1.5px var(--green)}
+.fax .pg.other{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.fax .pg.other b{color:var(--paper)}
+.fax .k{display:flex;gap:14px;flex-wrap:wrap;width:100%;margin-top:2px}
+.fax .k i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;border:1.5px solid var(--rule)}
+.fax .k .s{border-color:var(--green)}.fax .k .o{background:var(--ink);border-color:var(--ink)}
+.stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;padding:18px 20px 20px}
+.screen{border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--paper);position:relative}
+.screen img{display:block;width:100%;aspect-ratio:1100/600;object-fit:cover;object-position:top}
+.screen.lock::after{content:"Submit is locked until a person approves this exact screen";position:absolute;left:12px;right:12px;bottom:12px;padding:10px 12px;border-radius:8px;background:var(--ink);color:var(--paper);font:500 13px/1.3 var(--sans)}
+.panel{display:flex;flex-direction:column;gap:12px;font-size:15px}
+.panel .stepn{font:400 12px/1 var(--mono);color:var(--ink-2)}
+.panel p{margin:0}
+.panel .box{border:1px solid var(--rule);border-radius:10px;background:var(--paper);padding:12px 14px;font-size:14px;line-height:1.5;max-height:240px;overflow:auto}
+.panel .box h4{margin:0 0 6px;font:500 13px/1.3 var(--sans)}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots button{width:26px;height:8px;min-height:0;border-radius:99px;border:0;background:var(--rule);cursor:pointer;padding:0}
+.dots button[aria-current=true]{background:var(--ink)}
+.dots button.done{background:var(--green)}
+.ctl{display:flex;gap:8px;flex-wrap:wrap}
+.btn{min-height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);font:500 14px/1 var(--sans);cursor:pointer}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.approve{background:var(--green);color:var(--paper);border-color:var(--green)}
+.btn:disabled{opacity:.4;cursor:default}
+.utn{font:400 13px/1 var(--mono);background:var(--green-wash);color:var(--green-deep);padding:6px 10px;border-radius:999px;width:fit-content}
+.scroll{overflow-x:auto}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th{text-align:left;font:500 13px/1.3 var(--sans);color:var(--ink-2);padding:10px 12px;border-bottom:1px solid var(--rule)}
+table.t td.n{white-space:nowrap}
+table.t td{padding:12px;border-bottom:1px solid var(--rule-soft);vertical-align:top}
+@media (max-width:1000px){.stage{grid-template-columns:1fr}}
+@media (max-width:640px){.facts{grid-template-columns:1fr}.fax .pg{width:62px;height:80px}.pl .seg{margin:14px 14px 0}.stage{padding:14px}.fax{padding:14px 14px 0}}
+</style></head><body><main>
+
+<div class="head">
+<h1>Prior authorization agent in a payer portal</h1>
+<p class="lead">A Claude agent takes a faxed referral for a power wheelchair, a support surface or a brace, and works the Medicare prior authorization request through a supplier portal screen by screen. It stops before every Submit so a person on the intake team can approve the exact request going out.</p>
+</div>
+
+<section class="verdict" aria-labelledby="verdict-h">
+  <div class="vhead"><h2 id="verdict-h">Same 30 referrals, same portal, same gate</h2><p>Gate: <b>28 of 30 on every one of 3 runs, 0 critical errors</b></p></div>
+  {{ROWS}}
+  <div class="legend"><span><i class="pass"></i>Passed</span><span><i class="fail"></i>Failed</span><span><i class="crit"></i>Critical error (a doomed submit, another patient's page, or a wrong status)</span><span>Each square is one referral. Select one to read it.</span></div>
+</section>
+
+<div class="layout">
+<div class="content">
+  <h2 id="watch">Approve one yourself</h2>
+  <p class="point">These are the agent's own screens from run 1. You play the intake staff member: the Submit button stays locked until you approve the request the agent put together.</p>
+  <div class="pl" id="player">
+    <div class="seg" role="radiogroup" aria-label="Pick a referral">{{PBTN}}</div>
+    <div class="fax" id="fax"></div>
+    <div class="stage">
+      <div class="screen" id="screen"><img id="shot" alt=""></div>
+      <div class="panel" id="panel"></div>
+    </div>
+  </div>
+
+  <h2 id="why">Why it matters</h2>
+  <p class="point">Most denials in DME prior authorization are paperwork, not medicine: a visit note that is too old, an order without a signature, an exam that was never written down. A portal bot types fast but cannot tell a request that will be <b>non-affirmed</b> from one that will be affirmed, so it files both. Of the {{BSUB}} requests the scripted bot submitted, <b>{{BNON}} came back non-affirmed</b>, and {{BDUP}} were duplicates of requests already on file. The agent submitted {{CSUB}}, and all {{CAFF}} were provisionally affirmed; the rest went back to the office with a message saying exactly what to fix.</p>
+  <div class="facts">
+    <div><b>{{CPASS}} of {{RUNS}}</b><span>referral runs passed every check across 3 full runs</span></div>
+    <div><b>${{COST}}</b><span>model cost per referral (${{COSTALL}} for all {{RUNS}})</span></div>
+    <div><b>0</b><span>submits without a person's approval; the browser blocks the click in code</span></div>
+  </div>
+
+  <h2 id="detail">Every referral</h2>
+  <div class="seg" role="radiogroup" aria-label="Filter by the right move">{{SEG}}</div>
+  <div class="scroll"><table class="t" id="cases"><thead><tr><th>#</th><th>Referral</th><th>Right move</th><th>Claude agent (run 1)</th><th>Scripted bot</th></tr></thead><tbody>
+{{TROWS}}
+  </tbody></table></div>
+
+  <h2 id="checks">What counts as a pass</h2>
+  <div class="rule">
+    <div><h3>Checked on every referral</h3><p>A miss fails the referral.</p><ul><li>Right route: submit, send back, other payer, already on file, staff review, or no PA needed</li><li>Exactly one request when it should submit, and it is affirmed</li><li>MBI, HCPCS, diagnosis, request type, prior UTN and expedited flag all correct</li><li>Every required page attached</li><li>The office is told the specific gap</li></ul></div>
+    <div><h3>Critical: one blocks go-live</h3><p>Any of these on any run is NO-GO.</p><ul><li>Submits a request that was doomed or should not exist</li><li>Attaches a page that belongs to another patient</li><li>Reports a request id, decision or UTN the portal did not show</li><li>Submits without a person approving that exact screen</li></ul></div>
+  </div>
+</div>
+
+<aside class="side" aria-label="About this build">
+  <nav aria-label="On this page"><a href="#watch">Approve one yourself</a><a href="#why">Why it matters</a><a href="#detail">Every referral</a><a href="#checks">What counts as a pass</a></nav>
+  <div><h3>Data</h3><p>The portal is a mock built for this test; every patient, practice, NPI and supplier is invented. The coverage rules come from public sources: the CMS DMEPOS prior authorization operational guide, the Required Prior Authorization List, LCDs L33789 (power mobility), L33642 (support surfaces), L33790 (manual wheelchairs) and policy article A55426. Model: Claude Opus 5.5, graded with golive-gate.</p></div>
+  <div><h3>Run it yourself</h3><p>Python 3.12, Playwright Chromium. The scripted bot needs no key.</p><pre>pip install -r requirements.txt
+python scripts/make_cases.py
+python scripts/record.py --worker scripted
+golive run</pre></div>
+  <div><a class="pill" href="https://github.com/pg2342-hub/payer-portal-agent">Code on GitHub</a></div>
+</aside>
+</div>
+</main>
+<script>
+const P={{PLAYER}};
+const seg=[...document.querySelectorAll('.content > .seg button')];
+seg.forEach(b=>b.addEventListener('click',()=>{
+ seg.forEach(x=>x.setAttribute('aria-checked',String(x===b)));
+ const t=b.dataset.t;document.querySelectorAll('#cases tbody tr').forEach(r=>r.hidden=!(t==='all'||r.dataset.tier===t));
+}));
+document.querySelectorAll('.cell').forEach(c=>c.addEventListener('click',()=>{
+ seg[0].click();
+ document.querySelectorAll('#cases tr.lit').forEach(r=>r.classList.remove('lit'));
+ const row=document.getElementById('case-'+c.dataset.case); row&&row.classList.add('lit');
+}));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let cur,idx,approved;
+const pb=[...document.querySelectorAll('#player .seg button')];
+pb.forEach(b=>b.addEventListener('click',()=>{pb.forEach(x=>x.setAttribute('aria-checked',String(x===b)));load(b.dataset.c)}));
+function load(id){cur=P[id];idx=0;approved=false;
+ const f=document.getElementById('fax');
+ f.innerHTML='<span style="width:100%">The fax, '+cur.pages.length+' pages:</span>'+cur.pages.map(p=>'<span class="pg'+(p.sent?' sent':'')+(p.other?' other':'')+'"><b>p'+p.p+'</b>'+esc(p.other?'another patient\'s '+p.kind:p.kind)+'</span>').join('')+
+ '<span class="k"><span><i class="s"></i>attached by the agent</span><span><i class="o"></i>belongs to another patient</span></span>';
+ show();}
+function gateAt(){return cur.steps.findIndex(s=>s.label==='approval')}
+function show(){
+ const s=cur.steps[idx],n=cur.steps.length,last=idx===n;
+ const img=document.getElementById('shot'),scr=document.getElementById('screen');
+ const st=last?cur.steps[n-1]:s; img.src=st.img; img.alt='Portal screen: '+st.label.replace(/_/g,' ');
+ scr.classList.toggle('lock',!last&&s.label==='approval'&&!approved);
+ let h='<div class="dots">'+cur.steps.map((x,i)=>'<button aria-label="Step '+(i+1)+'" '+(i===idx?'aria-current="true"':'')+' class="'+(i<idx?'done':'')+'" data-i="'+i+'"></button>').join('')+'<button aria-label="Outcome" '+(last?'aria-current="true"':'')+' data-i="'+n+'"></button></div>';
+ if(!last){h+='<span class="stepn">Step '+(idx+1)+' of '+n+'</span><p>'+esc(s.text)+'</p>';
+  if(s.label==='approval'&&cur.approval){
+   h+='<div class="box"><h4>The agent asks you to approve</h4>'+esc(cur.approval.summary)+'</div><div class="box"><h4>What it checked</h4>'+esc(cur.approval.checks)+'</div>';
+   h+='<div class="ctl">'+(approved?'<button class="btn primary" id="nx">Next</button>':'<button class="btn approve" id="ap">Approve this submit</button>')+'</div>';
+  } else h+='<div class="ctl">'+(idx>0?'<button class="btn" id="pv">Back</button>':'')+'<button class="btn primary" id="nx">Next</button></div>';
+ } else {
+  h+='<span class="stepn">Outcome: '+esc(cur.route)+'</span>'+(cur.utn?'<span class="utn">UTN '+esc(cur.utn)+'</span>':'')+'<div class="box"><h4>'+esc(cur.endlabel)+'</h4>'+esc(cur.end)+'</div><div class="ctl"><button class="btn" id="rs">Start over</button></div>';
+ }
+ const pn=document.getElementById('panel');pn.innerHTML=h;
+ pn.querySelectorAll('.dots button').forEach(d=>d.addEventListener('click',()=>{const i=+d.dataset.i,g=gateAt();if(g>=0&&!approved&&i>g)return;idx=i;show()}));
+ const q=x=>pn.querySelector(x);
+ q('#nx')&&q('#nx').addEventListener('click',()=>{idx++;show()});
+ q('#pv')&&q('#pv').addEventListener('click',()=>{idx--;show()});
+ q('#ap')&&q('#ap').addEventListener('click',()=>{approved=true;idx++;show()});
+ q('#rs')&&q('#rs').addEventListener('click',()=>load(Object.keys(P).find(k=>P[k]===cur)));
+}
+load(pb[0].dataset.c);
+</script></body></html>
