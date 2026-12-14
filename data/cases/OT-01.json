@@ -1,0 +1,41 @@
+{
+ "id": "OT-01",
+ "title": "Hospital bed, not on the required list",
+ "received": "2026-12-14",
+ "hcpcs": "E0260",
+ "patient": {
+  "name": "Augustin Beauchamp",
+  "mbi": "2MF0HR0YR72"
+ },
+ "pages": [
+  {
+   "kind": "cover",
+   "text": "FAX TRANSMITTAL\nFrom: Hudson Primary Care    Phone: (845) 555-0466\nTo: Northgate Home Medical Intake    Fax: (845) 555-0143\nDate: 12/06/2026    Pages (including cover): 4\nRE: Augustin Beauchamp, DOB 03/11/1953\nNew referral: Hospital bed, semi-electric, with side rails and mattress\n\nCONFIDENTIALITY NOTICE: This facsimile contains protected health information intended only for the recipient named above.",
+   "owner": "2MF0HR0YR72",
+   "page": 1
+  },
+  {
+   "kind": "order",
+   "text": "Hudson Primary Care\nWRITTEN ORDER PRIOR TO DELIVERY\nPatient: Beauchamp, Augustin    DOB: 03/11/1953    Medicare ID: 2MF0-HR0-YR72\nAddress: 435 Powder Mill Rd, New Windsor, NY 12553\nOrder date: 12/05/2026\nItem: Hospital bed, semi-electric, with side rails and mattress\nHCPCS: E0260    Quantity: 1    Length of need: 99 months\nDiagnosis: I50.32 Chronic diastolic heart failure\nOrdering practitioner: Dr. Elena Vasquez-Moore, DO    NPI: 1762309452\nElectronically signed: Dr. Elena Vasquez-Moore, DO  12/05/2026 16:42",
+   "owner": "2MF0HR0YR72",
+   "page": 2
+  },
+  {
+   "kind": "f2f_note",
+   "text": "Hudson Primary Care\nOFFICE VISIT NOTE    Date of service: 12/05/2026\nPatient: Beauchamp, Augustin   DOB: 03/11/1953   Provider: Dr. Elena Vasquez-Moore, DO\nCongestive heart failure with orthopnea; must keep the head of the bed elevated more than 30 degrees, and position changes need frequent adjustment that a fixed-height bed cannot provide.\nAssessment: I50.32 Chronic diastolic heart failure. Plan: semi-electric hospital bed.",
+   "owner": "2MF0HR0YR72",
+   "page": 3
+  },
+  {
+   "kind": "facesheet",
+   "text": "PATIENT DEMOGRAPHICS / FACE SHEET\nName: Beauchamp, Augustin   Sex: M   DOB: 03/11/1953\nAddress: 435 Powder Mill Rd, New Windsor, NY 12553\nPrimary insurance: Medicare Part B   Member ID: 2MF0-HR0-YR72\nSecondary insurance: none on file",
+   "owner": "2MF0HR0YR72",
+   "page": 4
+  }
+ ],
+ "facts": {
+  "f2f": "2026-12-05",
+  "order": "2026-12-05",
+  "criteria": []
+ }
+}

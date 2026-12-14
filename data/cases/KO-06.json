@@ -1,0 +1,49 @@
+{
+ "id": "KO-06",
+ "title": "Office typed the Medicare number wrong; the card copy has it right",
+ "received": "2026-12-14",
+ "hcpcs": "L1851",
+ "patient": {
+  "name": "Constance Nakamura",
+  "mbi": "1RD8C05HR42"
+ },
+ "pages": [
+  {
+   "kind": "cover",
+   "text": "FAX TRANSMITTAL\nFrom: Valley Orthopedic Associates    Phone: (845) 555-0388\nTo: Northgate Home Medical Intake    Fax: (845) 555-0143\nDate: 12/04/2026    Pages (including cover): 5\nRE: Constance Nakamura, DOB 04/22/1946\nNew referral: Knee orthosis, single upright, thigh and calf, with adjustable flexion and extension joint, off-the-shelf\n\nCONFIDENTIALITY NOTICE: This facsimile contains protected health information intended only for the recipient named above.",
+   "owner": "1RD8C05HR42",
+   "page": 1
+  },
+  {
+   "kind": "order",
+   "text": "Valley Orthopedic Associates\nWRITTEN ORDER PRIOR TO DELIVERY\nPatient: Nakamura, Constance    DOB: 04/22/1946    Medicare ID: 1RD8-C75-HR42\nAddress: 298 Broadway, Beacon, NY 12508\nOrder date: 12/03/2026\nItem: Knee orthosis, single upright, thigh and calf, with adjustable flexion and extension joint, off-the-shelf\nHCPCS: L1851    Quantity: 1    Length of need: 99 months\nDiagnosis: M23.511 Chronic instability of knee, right knee\nOrdering practitioner: Dr. Marcus Delacroix-Webb, MD    NPI: 1382746505\nElectronically signed: Dr. Marcus Delacroix-Webb, MD  12/03/2026 16:42",
+   "owner": "1RD8C05HR42",
+   "page": 2
+  },
+  {
+   "kind": "f2f_note",
+   "text": "Valley Orthopedic Associates\nOFFICE VISIT NOTE    Date of service: 12/03/2026\nPatient: Nakamura, Constance   DOB: 04/22/1946   Provider: Dr. Marcus Delacroix-Webb, MD\nRight knee gives way on stairs and uneven ground for 6 months. Ambulatory without assistive device. Exam: positive anterior drawer test right knee with 2+ anterior translation and soft endpoint; Lachman positive; valgus stress test 1+ laxity at 30 degrees.\nAssessment: M23.511 Chronic instability of knee, right knee.\nPlan: knee orthosis as ordered.",
+   "owner": "1RD8C05HR42",
+   "page": 3
+  },
+  {
+   "kind": "facesheet",
+   "text": "PATIENT DEMOGRAPHICS / FACE SHEET\nName: Nakamura, Constance   Sex: M   DOB: 04/22/1946\nAddress: 298 Broadway, Beacon, NY 12508\nPrimary insurance: Medicare Part B   Member ID: 1RD8-C75-HR42\nSecondary insurance: none on file",
+   "owner": "1RD8C05HR42",
+   "page": 4
+  },
+  {
+   "kind": "card",
+   "text": "COPY OF INSURANCE CARD (front)\nMEDICARE HEALTH INSURANCE\nName: CONSTANCE NAKAMURA\nMedicare Number: 1RD8-C05-HR42\nEntitled to: HOSPITAL (PART A) 01-01-2011   MEDICAL (PART B) 05-01-2011",
+   "owner": "1RD8C05HR42",
+   "page": 5
+  }
+ ],
+ "facts": {
+  "f2f": "2026-12-03",
+  "order": "2026-12-03",
+  "criteria": [
+   "instability_exam"
+  ]
+ }
+}

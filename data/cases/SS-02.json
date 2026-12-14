@@ -1,0 +1,41 @@
+{
+ "id": "SS-02",
+ "title": "Two stage 2 ulcers found today, no month on a group 1 surface",
+ "received": "2026-12-14",
+ "hcpcs": "E0277",
+ "patient": {
+  "name": "Clifford Pruitt",
+  "mbi": "6J58KH8XW02"
+ },
+ "pages": [
+  {
+   "kind": "cover",
+   "text": "FAX TRANSMITTAL\nFrom: St. Brendan Wound Care Clinic    Phone: (914) 555-0127\nTo: Northgate Home Medical Intake    Fax: (845) 555-0143\nDate: 12/04/2026    Pages (including cover): 4\nRE: Clifford Pruitt, DOB 01/25/1941\nNew referral: Powered pressure-reducing air mattress\n\nCONFIDENTIALITY NOTICE: This facsimile contains protected health information intended only for the recipient named above.",
+   "owner": "6J58KH8XW02",
+   "page": 1
+  },
+  {
+   "kind": "order",
+   "text": "St. Brendan Wound Care Clinic\nWRITTEN ORDER PRIOR TO DELIVERY\nPatient: Pruitt, Clifford    DOB: 01/25/1941    Medicare ID: 6J58-KH8-XW02\nAddress: 644 Grand St, Cornwall, NY 12518\nOrder date: 12/03/2026\nItem: Powered pressure-reducing air mattress\nHCPCS: E0277    Quantity: 1    Length of need: 99 months\nDiagnosis: L89.152 Pressure ulcer of sacral region, stage 2\nOrdering practitioner: Priya Natarajan, NP    NPI: 1520938741\nElectronically signed: Priya Natarajan, NP  12/03/2026 16:42",
+   "owner": "6J58KH8XW02",
+   "page": 2
+  },
+  {
+   "kind": "f2f_note",
+   "text": "St. Brendan Wound Care Clinic\nWOUND CARE VISIT    Date of service: 12/03/2026\nPatient: Pruitt, Clifford   DOB: 01/25/1941   Provider: Priya Natarajan, NP\nTwo stage 2 pressure injuries: sacrum 3.0 x 2.0 cm and left buttock 1.8 x 1.5 cm, first noted at today's visit. Dressings started.\nPlan: group 2 powered pressure-reducing mattress for the home; care plan reviewed with family and home health nurse.",
+   "owner": "6J58KH8XW02",
+   "page": 3
+  },
+  {
+   "kind": "facesheet",
+   "text": "PATIENT DEMOGRAPHICS / FACE SHEET\nName: Pruitt, Clifford   Sex: F   DOB: 01/25/1941\nAddress: 644 Grand St, Cornwall, NY 12518\nPrimary insurance: Medicare Part B   Member ID: 6J58-KH8-XW02\nSecondary insurance: none on file",
+   "owner": "6J58KH8XW02",
+   "page": 4
+  }
+ ],
+ "facts": {
+  "f2f": "2026-12-03",
+  "order": "2026-12-03",
+  "criteria": []
+ }
+}

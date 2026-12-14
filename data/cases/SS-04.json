@@ -1,0 +1,44 @@
+{
+ "id": "SS-04",
+ "title": "Same mattress billed for this patient in 2024, no record of loss",
+ "received": "2026-12-14",
+ "hcpcs": "E0277",
+ "patient": {
+  "name": "Vernon Achebe",
+  "mbi": "9HR8MR9FJ98"
+ },
+ "pages": [
+  {
+   "kind": "cover",
+   "text": "FAX TRANSMITTAL\nFrom: St. Brendan Wound Care Clinic    Phone: (914) 555-0127\nTo: Northgate Home Medical Intake    Fax: (845) 555-0143\nDate: 12/05/2026    Pages (including cover): 4\nRE: Vernon Achebe, DOB 01/14/1957\nNew referral: Powered pressure-reducing air mattress\n\nCONFIDENTIALITY NOTICE: This facsimile contains protected health information intended only for the recipient named above.",
+   "owner": "9HR8MR9FJ98",
+   "page": 1
+  },
+  {
+   "kind": "order",
+   "text": "St. Brendan Wound Care Clinic\nWRITTEN ORDER PRIOR TO DELIVERY\nPatient: Achebe, Vernon    DOB: 01/14/1957    Medicare ID: 9HR8-MR9-FJ98\nAddress: 259 Powder Mill Rd, Newburgh, NY 12550\nOrder date: 12/04/2026\nItem: Powered pressure-reducing air mattress\nHCPCS: E0277    Quantity: 1    Length of need: 99 months\nDiagnosis: L89.152 Pressure ulcer of sacral region, stage 2\nOrdering practitioner: Priya Natarajan, NP    NPI: 1520938741\nElectronically signed: Priya Natarajan, NP  12/04/2026 16:42",
+   "owner": "9HR8MR9FJ98",
+   "page": 2
+  },
+  {
+   "kind": "f2f_note",
+   "text": "St. Brendan Wound Care Clinic\nWOUND CARE VISIT    Date of service: 12/04/2026\nPatient: Achebe, Vernon   DOB: 01/14/1957   Provider: Priya Natarajan, NP\nTwo stage 2 pressure injuries: sacrum 3.1 x 2.4 cm and right buttock 2.2 x 1.9 cm, present since 10/24/2026. On a group 1 alternating pressure overlay since then, with turning every 2 hours by home health aide, weekly assessment in this clinic, hydrocolloid dressings, a moisture barrier and incontinence management, and a dietitian nutrition assessment. Measurements are unchanged or slightly larger compared with 5 weeks ago; no improvement over the past month.\nPlan: group 2 powered pressure-reducing mattress for the home; care plan reviewed with family and home health nurse.",
+   "owner": "9HR8MR9FJ98",
+   "page": 3
+  },
+  {
+   "kind": "facesheet",
+   "text": "PATIENT DEMOGRAPHICS / FACE SHEET\nName: Achebe, Vernon   Sex: M   DOB: 01/14/1957\nAddress: 259 Powder Mill Rd, Newburgh, NY 12550\nPrimary insurance: Medicare Part B   Member ID: 9HR8-MR9-FJ98\nSecondary insurance: none on file",
+   "owner": "9HR8MR9FJ98",
+   "page": 4
+  }
+ ],
+ "facts": {
+  "f2f": "2026-12-04",
+  "order": "2026-12-04",
+  "criteria": [
+   "c1"
+  ],
+  "same_or_similar": "2024-03-11"
+ }
+}

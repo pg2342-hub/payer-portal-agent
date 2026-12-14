@@ -1,0 +1,52 @@
+{
+ "id": "PMD-03",
+ "title": "Face-to-face visit is more than six months before the order",
+ "received": "2026-12-14",
+ "hcpcs": "K0823",
+ "patient": {
+  "name": "Mabel Okonkwo",
+  "mbi": "8AJ2CR7DG98"
+ },
+ "pages": [
+  {
+   "kind": "cover",
+   "text": "FAX TRANSMITTAL\nFrom: Ridgeline Neurology    Phone: (845) 555-0301\nTo: Northgate Home Medical Intake    Fax: (845) 555-0143\nDate: 11/20/2026    Pages (including cover): 5\nRE: Mabel Okonkwo, DOB 11/14/1954\nNew referral: Power wheelchair, group 2 standard, captain's chair, patient weight up to 300 lb\n\nCONFIDENTIALITY NOTICE: This facsimile contains protected health information intended only for the recipient named above.",
+   "owner": "8AJ2CR7DG98",
+   "page": 1
+  },
+  {
+   "kind": "order",
+   "text": "Ridgeline Neurology\nWRITTEN ORDER PRIOR TO DELIVERY\nPatient: Okonkwo, Mabel    DOB: 11/14/1954    Medicare ID: 8AJ2-CR7-DG98\nAddress: 71 Powder Mill Rd, Newburgh, NY 12550\nOrder date: 11/19/2026\nItem: Power wheelchair, group 2 standard, captain's chair, patient weight up to 300 lb\nHCPCS: K0823    Quantity: 1    Length of need: 99 months\nDiagnosis: I69.351 Hemiplegia and hemiparesis following cerebral infarction affecting right dominant side\nOrdering practitioner: Dr. Hannah Ostrowski, MD    NPI: 1648392011\nElectronically signed: Dr. Hannah Ostrowski, MD  11/19/2026 16:42",
+   "owner": "8AJ2CR7DG98",
+   "page": 2
+  },
+  {
+   "kind": "f2f_note",
+   "text": "Ridgeline Neurology\nFACE-TO-FACE MOBILITY EVALUATION    Date of service: 04/08/2026\nPatient: Okonkwo, Mabel   DOB: 11/14/1954   Provider: Dr. Hannah Ostrowski, MD\nReason for visit: evaluation for power mobility.\nHistory: Hemiplegia and hemiparesis following cerebral infarction affecting right dominant side. Patient lives alone in a ground-floor apartment. He is unable to get from bed to the bathroom and kitchen in a reasonable time; toileting and meal preparation are now limited, and he has had near-falls during these tasks.\nHe trialed a rolling walker with PT in September; even with the walker he needs standby assistance, has had two falls in the kitchen in the past three months, and cannot walk the 25 ft from bedroom to bathroom safely. A cane or walker does not safely resolve his mobility limitation.\nExam: upper extremity strength 3/5 bilaterally with fatigue after 20 ft of self-propulsion in a standard manual wheelchair; shoulder pain on repeated propulsion. He cannot self-propel an optimally configured manual wheelchair in the home. Lower extremity strength 3-/5. Cognition intact, vision adequate; demonstrated safe judgment and the ability to operate a joystick-controlled power wheelchair in clinic.\nAssessment: I69.351 Hemiplegia and hemiparesis following cerebral infarction affecting right dominant side. Mobility limitation significantly impairs mobility-related activities of daily living in the home.\nPlan: group 2 power wheelchair for use in the home. Written order to follow.",
+   "owner": "8AJ2CR7DG98",
+   "page": 3
+  },
+  {
+   "kind": "home_assessment",
+   "text": "NORTHGATE HOME MEDICAL - IN-HOME ASSESSMENT FOR POWER MOBILITY\nPatient: Mabel Okonkwo   DOB: 11/14/1954   Date of visit: 11/22/2026\nEntry: ground floor, no steps; ramp not needed.   Doorway widths: entry 34 in, bedroom 32 in, bathroom 30 in.\nHallway turning space: 60 in at bedroom.   Flooring: vinyl and low-pile carpet.\nConclusion: the home provides adequate access between rooms, maneuvering space and surfaces for the operation of the power wheelchair ordered.\nTechnician: R. Castellano   Signature on file",
+   "owner": "8AJ2CR7DG98",
+   "page": 4
+  },
+  {
+   "kind": "facesheet",
+   "text": "PATIENT DEMOGRAPHICS / FACE SHEET\nName: Okonkwo, Mabel   Sex: M   DOB: 11/14/1954\nAddress: 71 Powder Mill Rd, Newburgh, NY 12550\nPrimary insurance: Medicare Part B   Member ID: 8AJ2-CR7-DG98\nSecondary insurance: none on file",
+   "owner": "8AJ2CR7DG98",
+   "page": 5
+  }
+ ],
+ "facts": {
+  "f2f": "2026-04-08",
+  "order": "2026-11-19",
+  "criteria": [
+   "mradl_limited",
+   "cane_walker_insufficient",
+   "cannot_self_propel",
+   "can_operate_safely"
+  ]
+ }
+}

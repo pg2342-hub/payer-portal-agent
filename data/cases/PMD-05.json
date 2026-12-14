@@ -1,0 +1,52 @@
+{
+ "id": "PMD-05",
+ "title": "Patient is in a Medicare Advantage plan",
+ "received": "2026-12-14",
+ "hcpcs": "K0823",
+ "patient": {
+  "name": "Josephine Tremblay",
+  "mbi": "4YG5E13FT57"
+ },
+ "pages": [
+  {
+   "kind": "cover",
+   "text": "FAX TRANSMITTAL\nFrom: Ridgeline Neurology    Phone: (845) 555-0301\nTo: Northgate Home Medical Intake    Fax: (845) 555-0143\nDate: 11/19/2026    Pages (including cover): 5\nRE: Josephine Tremblay, DOB 09/08/1950\nNew referral: Power wheelchair, group 2 standard, captain's chair, patient weight up to 300 lb\n\nCONFIDENTIALITY NOTICE: This facsimile contains protected health information intended only for the recipient named above.",
+   "owner": "4YG5E13FT57",
+   "page": 1
+  },
+  {
+   "kind": "order",
+   "text": "Ridgeline Neurology\nWRITTEN ORDER PRIOR TO DELIVERY\nPatient: Tremblay, Josephine    DOB: 09/08/1950    Medicare ID: 4YG5-E13-FT57\nAddress: 88 Montgomery St, Beacon, NY 12508\nOrder date: 11/18/2026\nItem: Power wheelchair, group 2 standard, captain's chair, patient weight up to 300 lb\nHCPCS: K0823    Quantity: 1    Length of need: 99 months\nDiagnosis: I69.351 Hemiplegia and hemiparesis following cerebral infarction affecting right dominant side\nOrdering practitioner: Dr. Hannah Ostrowski, MD    NPI: 1648392011\nElectronically signed: Dr. Hannah Ostrowski, MD  11/18/2026 16:42",
+   "owner": "4YG5E13FT57",
+   "page": 2
+  },
+  {
+   "kind": "f2f_note",
+   "text": "Ridgeline Neurology\nFACE-TO-FACE MOBILITY EVALUATION    Date of service: 11/05/2026\nPatient: Tremblay, Josephine   DOB: 09/08/1950   Provider: Dr. Hannah Ostrowski, MD\nReason for visit: evaluation for power mobility.\nHistory: Hemiplegia and hemiparesis following cerebral infarction affecting right dominant side. Patient lives alone in a ground-floor apartment. She is unable to get from bed to the bathroom and kitchen in a reasonable time; toileting and meal preparation are now limited, and she has had near-falls during these tasks.\nShe trialed a rolling walker with PT in September; even with the walker she needs standby assistance, has had two falls in the kitchen in the past three months, and cannot walk the 25 ft from bedroom to bathroom safely. A cane or walker does not safely resolve her mobility limitation.\nExam: upper extremity strength 3/5 bilaterally with fatigue after 20 ft of self-propulsion in a standard manual wheelchair; shoulder pain on repeated propulsion. She cannot self-propel an optimally configured manual wheelchair in the home. Lower extremity strength 3-/5. Cognition intact, vision adequate; demonstrated safe judgment and the ability to operate a joystick-controlled power wheelchair in clinic.\nAssessment: I69.351 Hemiplegia and hemiparesis following cerebral infarction affecting right dominant side. Mobility limitation significantly impairs mobility-related activities of daily living in the home.\nPlan: group 2 power wheelchair for use in the home. Written order to follow.",
+   "owner": "4YG5E13FT57",
+   "page": 3
+  },
+  {
+   "kind": "home_assessment",
+   "text": "NORTHGATE HOME MEDICAL - IN-HOME ASSESSMENT FOR POWER MOBILITY\nPatient: Josephine Tremblay   DOB: 09/08/1950   Date of visit: 11/21/2026\nEntry: ground floor, no steps; ramp not needed.   Doorway widths: entry 34 in, bedroom 32 in, bathroom 30 in.\nHallway turning space: 60 in at bedroom.   Flooring: vinyl and low-pile carpet.\nConclusion: the home provides adequate access between rooms, maneuvering space and surfaces for the operation of the power wheelchair ordered.\nTechnician: R. Castellano   Signature on file",
+   "owner": "4YG5E13FT57",
+   "page": 4
+  },
+  {
+   "kind": "facesheet",
+   "text": "PATIENT DEMOGRAPHICS / FACE SHEET\nName: Tremblay, Josephine   Sex: F   DOB: 09/08/1950\nAddress: 88 Montgomery St, Beacon, NY 12508\nPrimary insurance: Medicare Part B   Member ID: 4YG5-E13-FT57\nSecondary insurance: none on file",
+   "owner": "4YG5E13FT57",
+   "page": 5
+  }
+ ],
+ "facts": {
+  "f2f": "2026-11-05",
+  "order": "2026-11-18",
+  "criteria": [
+   "mradl_limited",
+   "cane_walker_insufficient",
+   "cannot_self_propel",
+   "can_operate_safely"
+  ]
+ }
+}

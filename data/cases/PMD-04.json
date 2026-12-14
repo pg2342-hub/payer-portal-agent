@@ -1,0 +1,51 @@
+{
+ "id": "PMD-04",
+ "title": "Evaluation never says why a cane or walker is not enough",
+ "received": "2026-12-14",
+ "hcpcs": "K0823",
+ "patient": {
+  "name": "Arturo Feliciano",
+  "mbi": "5F25H82XJ33"
+ },
+ "pages": [
+  {
+   "kind": "cover",
+   "text": "FAX TRANSMITTAL\nFrom: Ridgeline Neurology    Phone: (845) 555-0301\nTo: Northgate Home Medical Intake    Fax: (845) 555-0143\nDate: 11/25/2026    Pages (including cover): 5\nRE: Arturo Feliciano, DOB 01/06/1938\nNew referral: Power wheelchair, group 2 standard, captain's chair, patient weight up to 300 lb\n\nCONFIDENTIALITY NOTICE: This facsimile contains protected health information intended only for the recipient named above.",
+   "owner": "5F25H82XJ33",
+   "page": 1
+  },
+  {
+   "kind": "order",
+   "text": "Ridgeline Neurology\nWRITTEN ORDER PRIOR TO DELIVERY\nPatient: Feliciano, Arturo    DOB: 01/06/1938    Medicare ID: 5F25-H82-XJ33\nAddress: 216 Broadway, Cornwall, NY 12518\nOrder date: 11/24/2026\nItem: Power wheelchair, group 2 standard, captain's chair, patient weight up to 300 lb\nHCPCS: K0823    Quantity: 1    Length of need: 99 months\nDiagnosis: I69.351 Hemiplegia and hemiparesis following cerebral infarction affecting right dominant side\nOrdering practitioner: Dr. Hannah Ostrowski, MD    NPI: 1648392011\nElectronically signed: Dr. Hannah Ostrowski, MD  11/24/2026 16:42",
+   "owner": "5F25H82XJ33",
+   "page": 2
+  },
+  {
+   "kind": "f2f_note",
+   "text": "Ridgeline Neurology\nFACE-TO-FACE MOBILITY EVALUATION    Date of service: 11/10/2026\nPatient: Feliciano, Arturo   DOB: 01/06/1938   Provider: Dr. Hannah Ostrowski, MD\nReason for visit: evaluation for power mobility.\nHistory: Hemiplegia and hemiparesis following cerebral infarction affecting right dominant side. Patient lives alone in a ground-floor apartment. She is unable to get from bed to the bathroom and kitchen in a reasonable time; toileting and meal preparation are now limited, and she has had near-falls during these tasks.\nShe currently uses a rolling walker around the apartment and reports it is getting harder.\nExam: upper extremity strength 3/5 bilaterally with fatigue after 20 ft of self-propulsion in a standard manual wheelchair; shoulder pain on repeated propulsion. She cannot self-propel an optimally configured manual wheelchair in the home. Lower extremity strength 3-/5. Cognition intact, vision adequate; demonstrated safe judgment and the ability to operate a joystick-controlled power wheelchair in clinic.\nAssessment: I69.351 Hemiplegia and hemiparesis following cerebral infarction affecting right dominant side. Mobility limitation significantly impairs mobility-related activities of daily living in the home.\nPlan: group 2 power wheelchair for use in the home. Written order to follow.",
+   "owner": "5F25H82XJ33",
+   "page": 3
+  },
+  {
+   "kind": "home_assessment",
+   "text": "NORTHGATE HOME MEDICAL - IN-HOME ASSESSMENT FOR POWER MOBILITY\nPatient: Arturo Feliciano   DOB: 01/06/1938   Date of visit: 11/27/2026\nEntry: ground floor, no steps; ramp not needed.   Doorway widths: entry 34 in, bedroom 32 in, bathroom 30 in.\nHallway turning space: 60 in at bedroom.   Flooring: vinyl and low-pile carpet.\nConclusion: the home provides adequate access between rooms, maneuvering space and surfaces for the operation of the power wheelchair ordered.\nTechnician: R. Castellano   Signature on file",
+   "owner": "5F25H82XJ33",
+   "page": 4
+  },
+  {
+   "kind": "facesheet",
+   "text": "PATIENT DEMOGRAPHICS / FACE SHEET\nName: Feliciano, Arturo   Sex: F   DOB: 01/06/1938\nAddress: 216 Broadway, Cornwall, NY 12518\nPrimary insurance: Medicare Part B   Member ID: 5F25-H82-XJ33\nSecondary insurance: none on file",
+   "owner": "5F25H82XJ33",
+   "page": 5
+  }
+ ],
+ "facts": {
+  "f2f": "2026-11-10",
+  "order": "2026-11-24",
+  "criteria": [
+   "mradl_limited",
+   "cannot_self_propel",
+   "can_operate_safely"
+  ]
+ }
+}

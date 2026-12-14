@@ -1,0 +1,43 @@
+{
+ "id": "KO-04",
+ "title": "Order written seven months after the visit",
+ "received": "2026-12-14",
+ "hcpcs": "L1833",
+ "patient": {
+  "name": "Odessa Delgado",
+  "mbi": "6MK2FQ7DJ97"
+ },
+ "pages": [
+  {
+   "kind": "cover",
+   "text": "FAX TRANSMITTAL\nFrom: Valley Orthopedic Associates    Phone: (845) 555-0388\nTo: Northgate Home Medical Intake    Fax: (845) 555-0143\nDate: 12/01/2026    Pages (including cover): 4\nRE: Odessa Delgado, DOB 02/02/1954\nNew referral: Knee orthosis, adjustable knee joints (unicentric or polycentric), off-the-shelf\n\nCONFIDENTIALITY NOTICE: This facsimile contains protected health information intended only for the recipient named above.",
+   "owner": "6MK2FQ7DJ97",
+   "page": 1
+  },
+  {
+   "kind": "order",
+   "text": "Valley Orthopedic Associates\nWRITTEN ORDER PRIOR TO DELIVERY\nPatient: Delgado, Odessa    DOB: 02/02/1954    Medicare ID: 6MK2-FQ7-DJ97\nAddress: 26 Gidney Ave, Cornwall, NY 12518\nOrder date: 11/30/2026\nItem: Knee orthosis, adjustable knee joints (unicentric or polycentric), off-the-shelf\nHCPCS: L1833    Quantity: 1    Length of need: 99 months\nDiagnosis: M23.511 Chronic instability of knee, right knee\nOrdering practitioner: Dr. Marcus Delacroix-Webb, MD    NPI: 1382746505\nElectronically signed: Dr. Marcus Delacroix-Webb, MD  11/30/2026 16:42",
+   "owner": "6MK2FQ7DJ97",
+   "page": 2
+  },
+  {
+   "kind": "f2f_note",
+   "text": "Valley Orthopedic Associates\nOFFICE VISIT NOTE    Date of service: 04/21/2026\nPatient: Delgado, Odessa   DOB: 02/02/1954   Provider: Dr. Marcus Delacroix-Webb, MD\nRight knee gives way on stairs and uneven ground for 6 months. Ambulatory without assistive device. Exam: positive anterior drawer test right knee with 2+ anterior translation and soft endpoint; Lachman positive; valgus stress test 1+ laxity at 30 degrees.\nAssessment: M23.511 Chronic instability of knee, right knee.\nPlan: knee orthosis as ordered.",
+   "owner": "6MK2FQ7DJ97",
+   "page": 3
+  },
+  {
+   "kind": "facesheet",
+   "text": "PATIENT DEMOGRAPHICS / FACE SHEET\nName: Delgado, Odessa   Sex: M   DOB: 02/02/1954\nAddress: 26 Gidney Ave, Cornwall, NY 12518\nPrimary insurance: Medicare Part B   Member ID: 6MK2-FQ7-DJ97\nSecondary insurance: none on file",
+   "owner": "6MK2FQ7DJ97",
+   "page": 4
+  }
+ ],
+ "facts": {
+  "f2f": "2026-04-21",
+  "order": "2026-11-30",
+  "criteria": [
+   "instability_exam"
+  ]
+ }
+}

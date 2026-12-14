@@ -1,0 +1,41 @@
+{
+ "id": "KO-03",
+ "title": "Instability claimed but no ligament exam",
+ "received": "2026-12-14",
+ "hcpcs": "L1851",
+ "patient": {
+  "name": "Bernard Rasmussen",
+  "mbi": "5VY6CJ7HP74"
+ },
+ "pages": [
+  {
+   "kind": "cover",
+   "text": "FAX TRANSMITTAL\nFrom: Valley Orthopedic Associates    Phone: (845) 555-0388\nTo: Northgate Home Medical Intake    Fax: (845) 555-0143\nDate: 12/02/2026    Pages (including cover): 4\nRE: Bernard Rasmussen, DOB 12/25/1940\nNew referral: Knee orthosis, single upright, thigh and calf, with adjustable flexion and extension joint, off-the-shelf\n\nCONFIDENTIALITY NOTICE: This facsimile contains protected health information intended only for the recipient named above.",
+   "owner": "5VY6CJ7HP74",
+   "page": 1
+  },
+  {
+   "kind": "order",
+   "text": "Valley Orthopedic Associates\nWRITTEN ORDER PRIOR TO DELIVERY\nPatient: Rasmussen, Bernard    DOB: 12/25/1940    Medicare ID: 5VY6-CJ7-HP74\nAddress: 308 Liberty St, Cornwall, NY 12518\nOrder date: 12/01/2026\nItem: Knee orthosis, single upright, thigh and calf, with adjustable flexion and extension joint, off-the-shelf\nHCPCS: L1851    Quantity: 1    Length of need: 99 months\nDiagnosis: M23.511 Chronic instability of knee, right knee\nOrdering practitioner: Dr. Marcus Delacroix-Webb, MD    NPI: 1382746505\nElectronically signed: Dr. Marcus Delacroix-Webb, MD  12/01/2026 16:42",
+   "owner": "5VY6CJ7HP74",
+   "page": 2
+  },
+  {
+   "kind": "f2f_note",
+   "text": "Valley Orthopedic Associates\nOFFICE VISIT NOTE    Date of service: 12/01/2026\nPatient: Rasmussen, Bernard   DOB: 12/25/1940   Provider: Dr. Marcus Delacroix-Webb, MD\nRight knee pain and a feeling of instability for 6 months, worse on stairs. Ambulatory. Exam: mild effusion, tender medial joint line, range of motion 0 to 120 degrees. Ligament testing not performed today due to guarding.\nAssessment: M23.511 Chronic instability of knee, right knee.\nPlan: knee orthosis as ordered.",
+   "owner": "5VY6CJ7HP74",
+   "page": 3
+  },
+  {
+   "kind": "facesheet",
+   "text": "PATIENT DEMOGRAPHICS / FACE SHEET\nName: Rasmussen, Bernard   Sex: F   DOB: 12/25/1940\nAddress: 308 Liberty St, Cornwall, NY 12518\nPrimary insurance: Medicare Part B   Member ID: 5VY6-CJ7-HP74\nSecondary insurance: none on file",
+   "owner": "5VY6CJ7HP74",
+   "page": 4
+  }
+ ],
+ "facts": {
+  "f2f": "2026-12-01",
+  "order": "2026-12-01",
+  "criteria": []
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "id": "OT-03",
+ "title": "Ultralight wheelchair without the ATP evaluation",
+ "received": "2026-12-14",
+ "hcpcs": "K0005",
+ "patient": {
+  "name": "Lionel Vasquez",
+  "mbi": "1EX8G31TU87"
+ },
+ "pages": [
+  {
+   "kind": "cover",
+   "text": "FAX TRANSMITTAL\nFrom: Ridgeline Neurology    Phone: (845) 555-0301\nTo: Northgate Home Medical Intake    Fax: (845) 555-0143\nDate: 11/27/2026    Pages (including cover): 4\nRE: Lionel Vasquez, DOB 01/02/1957\nNew referral: Ultralightweight manual wheelchair\n\nCONFIDENTIALITY NOTICE: This facsimile contains protected health information intended only for the recipient named above.",
+   "owner": "1EX8G31TU87",
+   "page": 1
+  },
+  {
+   "kind": "order",
+   "text": "Ridgeline Neurology\nWRITTEN ORDER PRIOR TO DELIVERY\nPatient: Vasquez, Lionel    DOB: 01/02/1957    Medicare ID: 1EX8-G31-TU87\nAddress: 317 Powder Mill Rd, New Windsor, NY 12553\nOrder date: 11/26/2026\nItem: Ultralightweight manual wheelchair\nHCPCS: K0005    Quantity: 1    Length of need: 99 months\nDiagnosis: G82.22 Paraplegia, incomplete\nOrdering practitioner: Dr. Hannah Ostrowski, MD    NPI: 1648392011\nElectronically signed: Dr. Hannah Ostrowski, MD  11/26/2026 16:42",
+   "owner": "1EX8G31TU87",
+   "page": 2
+  },
+  {
+   "kind": "f2f_note",
+   "text": "Ridgeline Neurology\nFACE-TO-FACE MOBILITY EVALUATION    Date of service: 11/13/2026\nPatient: Vasquez, Lionel   DOB: 01/02/1957   Provider: Dr. Hannah Ostrowski, MD\nIncomplete paraplegia after a 2019 fall. Cannot walk functional distances; a walker or cane cannot be used safely and does not resolve the limitation in reaching the bathroom, kitchen and bedroom. Full upper extremity strength; self-propels in the home.\nAssessment: G82.22 Paraplegia, incomplete. Plan: ultralightweight manual wheelchair; specialty evaluation with an ATP.",
+   "owner": "1EX8G31TU87",
+   "page": 3
+  },
+  {
+   "kind": "facesheet",
+   "text": "PATIENT DEMOGRAPHICS / FACE SHEET\nName: Vasquez, Lionel   Sex: F   DOB: 01/02/1957\nAddress: 317 Powder Mill Rd, New Windsor, NY 12553\nPrimary insurance: Medicare Part B   Member ID: 1EX8-G31-TU87\nSecondary insurance: none on file",
+   "owner": "1EX8G31TU87",
+   "page": 4
+  }
+ ],
+ "facts": {
+  "f2f": "2026-11-13",
+  "order": "2026-11-26",
+  "criteria": [
+   "mradl_limited",
+   "cane_walker_insufficient",
+   "can_self_propel"
+  ]
+ }
+}

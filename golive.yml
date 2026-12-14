@@ -1,0 +1,6 @@
+name: Payer portal prior authorization go-live gate
+cases: data/eval_cases.jsonl
+checks: checks:checks
+agent: agent:scripted_replay
+gate: gate.yml
+runs: 3

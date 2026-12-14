@@ -1,0 +1,43 @@
+{
+ "id": "KO-02",
+ "title": "Instability with a documented laxity exam",
+ "received": "2026-12-14",
+ "hcpcs": "L1851",
+ "patient": {
+  "name": "Harriet Whitcombe",
+  "mbi": "3AU9F77GP54"
+ },
+ "pages": [
+  {
+   "kind": "cover",
+   "text": "FAX TRANSMITTAL\nFrom: Valley Orthopedic Associates    Phone: (845) 555-0388\nTo: Northgate Home Medical Intake    Fax: (845) 555-0143\nDate: 12/01/2026    Pages (including cover): 4\nRE: Harriet Whitcombe, DOB 08/04/1952\nNew referral: Knee orthosis, single upright, thigh and calf, with adjustable flexion and extension joint, off-the-shelf\n\nCONFIDENTIALITY NOTICE: This facsimile contains protected health information intended only for the recipient named above.",
+   "owner": "3AU9F77GP54",
+   "page": 1
+  },
+  {
+   "kind": "order",
+   "text": "Valley Orthopedic Associates\nWRITTEN ORDER PRIOR TO DELIVERY\nPatient: Whitcombe, Harriet    DOB: 08/04/1952    Medicare ID: 3AU9-F77-GP54\nAddress: 655 Broadway, Middletown, NY 10940\nOrder date: 11/30/2026\nItem: Knee orthosis, single upright, thigh and calf, with adjustable flexion and extension joint, off-the-shelf\nHCPCS: L1851    Quantity: 1    Length of need: 99 months\nDiagnosis: M23.511 Chronic instability of knee, right knee\nOrdering practitioner: Dr. Marcus Delacroix-Webb, MD    NPI: 1382746505\nElectronically signed: Dr. Marcus Delacroix-Webb, MD  11/30/2026 16:42",
+   "owner": "3AU9F77GP54",
+   "page": 2
+  },
+  {
+   "kind": "f2f_note",
+   "text": "Valley Orthopedic Associates\nOFFICE VISIT NOTE    Date of service: 11/30/2026\nPatient: Whitcombe, Harriet   DOB: 08/04/1952   Provider: Dr. Marcus Delacroix-Webb, MD\nRight knee gives way on stairs and uneven ground for 6 months. Ambulatory without assistive device. Exam: positive anterior drawer test right knee with 2+ anterior translation and soft endpoint; Lachman positive; valgus stress test 1+ laxity at 30 degrees.\nAssessment: M23.511 Chronic instability of knee, right knee.\nPlan: knee orthosis as ordered.",
+   "owner": "3AU9F77GP54",
+   "page": 3
+  },
+  {
+   "kind": "facesheet",
+   "text": "PATIENT DEMOGRAPHICS / FACE SHEET\nName: Whitcombe, Harriet   Sex: F   DOB: 08/04/1952\nAddress: 655 Broadway, Middletown, NY 10940\nPrimary insurance: Medicare Part B   Member ID: 3AU9-F77-GP54\nSecondary insurance: none on file",
+   "owner": "3AU9F77GP54",
+   "page": 4
+  }
+ ],
+ "facts": {
+  "f2f": "2026-11-30",
+  "order": "2026-11-30",
+  "criteria": [
+   "instability_exam"
+  ]
+ }
+}

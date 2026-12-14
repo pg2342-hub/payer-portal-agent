@@ -1,0 +1,45 @@
+name: claude runs
+on:
+  workflow_dispatch:
+    inputs:
+      runs:
+        description: "How many runs of the referrals"
+        default: "3"
+      cases:
+        description: "Case ids, space separated (blank = all 30)"
+        default: ""
+      tag:
+        description: "File tag for fix runs (blank = the gate runs run1..run3)"
+        default: ""
+permissions:
+  contents: write
+jobs:
+  record:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m playwright install --with-deps chromium
+      - name: Claude works every referral in a fresh portal
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          test -n "$ANTHROPIC_API_KEY" || { echo "Add the ANTHROPIC_API_KEY repository secret first"; exit 1; }
+          python scripts/record.py --worker claude --runs ${{ inputs.runs }} --tag "${{ inputs.tag }}" ${{ inputs.cases != '' && format('--cases {0}', inputs.cases) || '' }}
+      - name: Grade
+        if: inputs.tag == ''
+        run: |
+          golive run golive.yml --agent agent:claude_replay --out reports/claude || true
+          golive run golive.yml --agent agent:scripted_replay --out reports/scripted || true
+      - name: Commit the recorded runs
+        run: |
+          git config user.name "Pranav Gudise"
+          git config user.email "273664482+pg2342-hub@users.noreply.github.com"
+          git add runs reports
+          git commit -m "Record Claude runs" || echo "nothing to commit"
+          git pull --rebase origin main
+          git push

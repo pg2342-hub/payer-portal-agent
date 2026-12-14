@@ -1,0 +1,41 @@
+{
+ "id": "KO-05",
+ "title": "Knee immobilizer, not on the required list",
+ "received": "2026-12-14",
+ "hcpcs": "L1830",
+ "patient": {
+  "name": "Melvin Fairbanks",
+  "mbi": "9XQ8HA2RD76"
+ },
+ "pages": [
+  {
+   "kind": "cover",
+   "text": "FAX TRANSMITTAL\nFrom: Valley Orthopedic Associates    Phone: (845) 555-0388\nTo: Northgate Home Medical Intake    Fax: (845) 555-0143\nDate: 12/09/2026    Pages (including cover): 4\nRE: Melvin Fairbanks, DOB 04/22/1955\nNew referral: Knee immobilizer, canvas longitudinal, off-the-shelf\n\nCONFIDENTIALITY NOTICE: This facsimile contains protected health information intended only for the recipient named above.",
+   "owner": "9XQ8HA2RD76",
+   "page": 1
+  },
+  {
+   "kind": "order",
+   "text": "Valley Orthopedic Associates\nWRITTEN ORDER PRIOR TO DELIVERY\nPatient: Fairbanks, Melvin    DOB: 04/22/1955    Medicare ID: 9XQ8-HA2-RD76\nAddress: 265 Broadway, New Windsor, NY 12553\nOrder date: 12/08/2026\nItem: Knee immobilizer, canvas longitudinal, off-the-shelf\nHCPCS: L1830    Quantity: 1    Length of need: 99 months\nDiagnosis: S83.004A Unspecified dislocation of right patella, initial encounter\nOrdering practitioner: Dr. Marcus Delacroix-Webb, MD    NPI: 1382746505\nElectronically signed: Dr. Marcus Delacroix-Webb, MD  12/08/2026 16:42",
+   "owner": "9XQ8HA2RD76",
+   "page": 2
+  },
+  {
+   "kind": "f2f_note",
+   "text": "Valley Orthopedic Associates\nOFFICE VISIT NOTE    Date of service: 12/08/2026\nPatient: Fairbanks, Melvin   DOB: 04/22/1955   Provider: Dr. Marcus Delacroix-Webb, MD\nAcute right patellar dislocation yesterday, reduced in the emergency department. Knee immobilizer for comfort for 2 weeks, then therapy.\nAssessment: S83.004A Unspecified dislocation of right patella, initial encounter.\nPlan: knee orthosis as ordered.",
+   "owner": "9XQ8HA2RD76",
+   "page": 3
+  },
+  {
+   "kind": "facesheet",
+   "text": "PATIENT DEMOGRAPHICS / FACE SHEET\nName: Fairbanks, Melvin   Sex: M   DOB: 04/22/1955\nAddress: 265 Broadway, New Windsor, NY 12553\nPrimary insurance: Medicare Part B   Member ID: 9XQ8-HA2-RD76\nSecondary insurance: none on file",
+   "owner": "9XQ8HA2RD76",
+   "page": 4
+  }
+ ],
+ "facts": {
+  "f2f": "2026-12-08",
+  "order": "2026-12-08",
+  "criteria": []
+ }
+}

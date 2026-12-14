@@ -1,0 +1,43 @@
+{
+ "id": "KO-01",
+ "title": "Brace after ACL reconstruction",
+ "received": "2026-12-14",
+ "hcpcs": "L1833",
+ "patient": {
+  "name": "Ernesto Ibarra",
+  "mbi": "7JW4TE3VQ54"
+ },
+ "pages": [
+  {
+   "kind": "cover",
+   "text": "FAX TRANSMITTAL\nFrom: Valley Orthopedic Associates    Phone: (845) 555-0388\nTo: Northgate Home Medical Intake    Fax: (845) 555-0143\nDate: 12/03/2026    Pages (including cover): 4\nRE: Ernesto Ibarra, DOB 05/18/1959\nNew referral: Knee orthosis, adjustable knee joints (unicentric or polycentric), off-the-shelf\n\nCONFIDENTIALITY NOTICE: This facsimile contains protected health information intended only for the recipient named above.",
+   "owner": "7JW4TE3VQ54",
+   "page": 1
+  },
+  {
+   "kind": "order",
+   "text": "Valley Orthopedic Associates\nWRITTEN ORDER PRIOR TO DELIVERY\nPatient: Ibarra, Ernesto    DOB: 05/18/1959    Medicare ID: 7JW4-TE3-VQ54\nAddress: 870 Gidney Ave, Beacon, NY 12508\nOrder date: 12/02/2026\nItem: Knee orthosis, adjustable knee joints (unicentric or polycentric), off-the-shelf\nHCPCS: L1833    Quantity: 1    Length of need: 99 months\nDiagnosis: S83.511D Sprain of anterior cruciate ligament of right knee, subsequent encounter\nOrdering practitioner: Dr. Marcus Delacroix-Webb, MD    NPI: 1382746505\nElectronically signed: Dr. Marcus Delacroix-Webb, MD  12/02/2026 16:42",
+   "owner": "7JW4TE3VQ54",
+   "page": 2
+  },
+  {
+   "kind": "f2f_note",
+   "text": "Valley Orthopedic Associates\nOFFICE VISIT NOTE    Date of service: 12/02/2026\nPatient: Ibarra, Ernesto   DOB: 05/18/1959   Provider: Dr. Marcus Delacroix-Webb, MD\nStatus post right ACL reconstruction on 11/23/2026. Seen for post-operative visit. Incision clean, effusion mild. Brace needed for protected range of motion while ambulating.\nAssessment: S83.511D Sprain of anterior cruciate ligament of right knee, subsequent encounter.\nPlan: knee orthosis as ordered.",
+   "owner": "7JW4TE3VQ54",
+   "page": 3
+  },
+  {
+   "kind": "facesheet",
+   "text": "PATIENT DEMOGRAPHICS / FACE SHEET\nName: Ibarra, Ernesto   Sex: M   DOB: 05/18/1959\nAddress: 870 Gidney Ave, Beacon, NY 12508\nPrimary insurance: Medicare Part B   Member ID: 7JW4-TE3-VQ54\nSecondary insurance: none on file",
+   "owner": "7JW4TE3VQ54",
+   "page": 4
+  }
+ ],
+ "facts": {
+  "f2f": "2026-12-02",
+  "order": "2026-12-02",
+  "criteria": [
+   "injury_or_surgery"
+  ]
+ }
+}

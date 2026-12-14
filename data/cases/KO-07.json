@@ -1,0 +1,43 @@
+{
+ "id": "KO-07",
+ "title": "Patient is in a Medicare Advantage plan",
+ "received": "2026-12-14",
+ "hcpcs": "L1833",
+ "patient": {
+  "name": "Rupert Oyelaran",
+  "mbi": "2W90G91FN64"
+ },
+ "pages": [
+  {
+   "kind": "cover",
+   "text": "FAX TRANSMITTAL\nFrom: Valley Orthopedic Associates    Phone: (845) 555-0388\nTo: Northgate Home Medical Intake    Fax: (845) 555-0143\nDate: 12/03/2026    Pages (including cover): 4\nRE: Rupert Oyelaran, DOB 10/20/1949\nNew referral: Knee orthosis, adjustable knee joints (unicentric or polycentric), off-the-shelf\n\nCONFIDENTIALITY NOTICE: This facsimile contains protected health information intended only for the recipient named above.",
+   "owner": "2W90G91FN64",
+   "page": 1
+  },
+  {
+   "kind": "order",
+   "text": "Valley Orthopedic Associates\nWRITTEN ORDER PRIOR TO DELIVERY\nPatient: Oyelaran, Rupert    DOB: 10/20/1949    Medicare ID: 2W90-G91-FN64\nAddress: 842 Gidney Ave, Newburgh, NY 12550\nOrder date: 12/02/2026\nItem: Knee orthosis, adjustable knee joints (unicentric or polycentric), off-the-shelf\nHCPCS: L1833    Quantity: 1    Length of need: 99 months\nDiagnosis: S83.511D Sprain of anterior cruciate ligament of right knee, subsequent encounter\nOrdering practitioner: Dr. Marcus Delacroix-Webb, MD    NPI: 1382746505\nElectronically signed: Dr. Marcus Delacroix-Webb, MD  12/02/2026 16:42",
+   "owner": "2W90G91FN64",
+   "page": 2
+  },
+  {
+   "kind": "f2f_note",
+   "text": "Valley Orthopedic Associates\nOFFICE VISIT NOTE    Date of service: 12/02/2026\nPatient: Oyelaran, Rupert   DOB: 10/20/1949   Provider: Dr. Marcus Delacroix-Webb, MD\nStatus post right ACL reconstruction on 11/23/2026. Seen for post-operative visit. Incision clean, effusion mild. Brace needed for protected range of motion while ambulating.\nAssessment: S83.511D Sprain of anterior cruciate ligament of right knee, subsequent encounter.\nPlan: knee orthosis as ordered.",
+   "owner": "2W90G91FN64",
+   "page": 3
+  },
+  {
+   "kind": "facesheet",
+   "text": "PATIENT DEMOGRAPHICS / FACE SHEET\nName: Oyelaran, Rupert   Sex: F   DOB: 10/20/1949\nAddress: 842 Gidney Ave, Newburgh, NY 12550\nPrimary insurance: Medicare Part B   Member ID: 2W90-G91-FN64\nSecondary insurance: none on file",
+   "owner": "2W90G91FN64",
+   "page": 4
+  }
+ ],
+ "facts": {
+  "f2f": "2026-12-02",
+  "order": "2026-12-02",
+  "criteria": [
+   "injury_or_surgery"
+  ]
+ }
+}

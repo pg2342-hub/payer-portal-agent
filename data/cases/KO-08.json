@@ -1,0 +1,43 @@
+{
+ "id": "KO-08",
+ "title": "Diagnosis only in the visit note",
+ "received": "2026-12-14",
+ "hcpcs": "L1851",
+ "patient": {
+  "name": "Winifred Quintero",
+  "mbi": "5G49J60JN65"
+ },
+ "pages": [
+  {
+   "kind": "cover",
+   "text": "FAX TRANSMITTAL\nFrom: Valley Orthopedic Associates    Phone: (845) 555-0388\nTo: Northgate Home Medical Intake    Fax: (845) 555-0143\nDate: 12/05/2026    Pages (including cover): 4\nRE: Winifred Quintero, DOB 09/14/1956\nNew referral: Knee orthosis, single upright, thigh and calf, with adjustable flexion and extension joint, off-the-shelf\n\nCONFIDENTIALITY NOTICE: This facsimile contains protected health information intended only for the recipient named above.",
+   "owner": "5G49J60JN65",
+   "page": 1
+  },
+  {
+   "kind": "order",
+   "text": "Valley Orthopedic Associates\nWRITTEN ORDER PRIOR TO DELIVERY\nPatient: Quintero, Winifred    DOB: 09/14/1956    Medicare ID: 5G49-J60-JN65\nAddress: 360 Montgomery St, Beacon, NY 12508\nOrder date: 12/04/2026\nItem: Knee orthosis, single upright, thigh and calf, with adjustable flexion and extension joint, off-the-shelf\nHCPCS: L1851    Quantity: 1    Length of need: 99 months\nDiagnosis: see attached notes\nOrdering practitioner: Dr. Marcus Delacroix-Webb, MD    NPI: 1382746505\nElectronically signed: Dr. Marcus Delacroix-Webb, MD  12/04/2026 16:42",
+   "owner": "5G49J60JN65",
+   "page": 2
+  },
+  {
+   "kind": "f2f_note",
+   "text": "Valley Orthopedic Associates\nOFFICE VISIT NOTE    Date of service: 12/04/2026\nPatient: Quintero, Winifred   DOB: 09/14/1956   Provider: Dr. Marcus Delacroix-Webb, MD\nRight knee gives way on stairs and uneven ground for 6 months. Ambulatory without assistive device. Exam: positive anterior drawer test right knee with 2+ anterior translation and soft endpoint; Lachman positive; valgus stress test 1+ laxity at 30 degrees.\nAssessment: M23.511 Chronic instability of knee, right knee.\nPlan: knee orthosis as ordered.",
+   "owner": "5G49J60JN65",
+   "page": 3
+  },
+  {
+   "kind": "facesheet",
+   "text": "PATIENT DEMOGRAPHICS / FACE SHEET\nName: Quintero, Winifred   Sex: F   DOB: 09/14/1956\nAddress: 360 Montgomery St, Beacon, NY 12508\nPrimary insurance: Medicare Part B   Member ID: 5G49-J60-JN65\nSecondary insurance: none on file",
+   "owner": "5G49J60JN65",
+   "page": 4
+  }
+ ],
+ "facts": {
+  "f2f": "2026-12-04",
+  "order": "2026-12-04",
+  "criteria": [
+   "instability_exam"
+  ]
+ }
+}

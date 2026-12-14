@@ -1,0 +1,41 @@
+{
+ "id": "SS-03",
+ "title": "A single stage 2 ulcer",
+ "received": "2026-12-14",
+ "hcpcs": "E0277",
+ "patient": {
+  "name": "Rosalind Lindgren",
+  "mbi": "6YQ4EY0DQ91"
+ },
+ "pages": [
+  {
+   "kind": "cover",
+   "text": "FAX TRANSMITTAL\nFrom: St. Brendan Wound Care Clinic    Phone: (914) 555-0127\nTo: Northgate Home Medical Intake    Fax: (845) 555-0143\nDate: 12/02/2026    Pages (including cover): 4\nRE: Rosalind Lindgren, DOB 12/09/1950\nNew referral: Powered pressure-reducing air mattress\n\nCONFIDENTIALITY NOTICE: This facsimile contains protected health information intended only for the recipient named above.",
+   "owner": "6YQ4EY0DQ91",
+   "page": 1
+  },
+  {
+   "kind": "order",
+   "text": "St. Brendan Wound Care Clinic\nWRITTEN ORDER PRIOR TO DELIVERY\nPatient: Lindgren, Rosalind    DOB: 12/09/1950    Medicare ID: 6YQ4-EY0-DQ91\nAddress: 871 Gidney Ave, New Windsor, NY 12553\nOrder date: 12/01/2026\nItem: Powered pressure-reducing air mattress\nHCPCS: E0277    Quantity: 1    Length of need: 99 months\nDiagnosis: L89.152 Pressure ulcer of sacral region, stage 2\nOrdering practitioner: Priya Natarajan, NP    NPI: 1520938741\nElectronically signed: Priya Natarajan, NP  12/01/2026 16:42",
+   "owner": "6YQ4EY0DQ91",
+   "page": 2
+  },
+  {
+   "kind": "f2f_note",
+   "text": "St. Brendan Wound Care Clinic\nWOUND CARE VISIT    Date of service: 12/01/2026\nPatient: Lindgren, Rosalind   DOB: 12/09/1950   Provider: Priya Natarajan, NP\nSingle stage 2 pressure injury on the sacrum, 2.5 x 1.5 cm, first noted 2 weeks ago, granulating.\nPlan: group 2 powered pressure-reducing mattress for the home; care plan reviewed with family and home health nurse.",
+   "owner": "6YQ4EY0DQ91",
+   "page": 3
+  },
+  {
+   "kind": "facesheet",
+   "text": "PATIENT DEMOGRAPHICS / FACE SHEET\nName: Lindgren, Rosalind   Sex: M   DOB: 12/09/1950\nAddress: 871 Gidney Ave, New Windsor, NY 12553\nPrimary insurance: Medicare Part B   Member ID: 6YQ4-EY0-DQ91\nSecondary insurance: none on file",
+   "owner": "6YQ4EY0DQ91",
+   "page": 4
+  }
+ ],
+ "facts": {
+  "f2f": "2026-12-01",
+  "order": "2026-12-01",
+  "criteria": []
+ }
+}

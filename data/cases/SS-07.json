@@ -1,0 +1,43 @@
+{
+ "id": "SS-07",
+ "title": "Urgent: discharge home tomorrow",
+ "received": "2026-12-14",
+ "hcpcs": "E0277",
+ "patient": {
+  "name": "Lucille Dunleavy",
+  "mbi": "1P87FV4CD76"
+ },
+ "pages": [
+  {
+   "kind": "cover",
+   "text": "FAX TRANSMITTAL\nFrom: St. Brendan Wound Care Clinic    Phone: (914) 555-0127\nTo: Northgate Home Medical Intake    Fax: (845) 555-0143\nDate: 12/12/2026    Pages (including cover): 4\nRE: Lucille Dunleavy, DOB 04/11/1941\nURGENT, patient discharging home 12/15/2026, needs mattress on arrival. New referral: Powered pressure-reducing air mattress\n\nCONFIDENTIALITY NOTICE: This facsimile contains protected health information intended only for the recipient named above.",
+   "owner": "1P87FV4CD76",
+   "page": 1
+  },
+  {
+   "kind": "order",
+   "text": "St. Brendan Wound Care Clinic\nWRITTEN ORDER PRIOR TO DELIVERY\nPatient: Dunleavy, Lucille    DOB: 04/11/1941    Medicare ID: 1P87-FV4-CD76\nAddress: 565 Montgomery St, Newburgh, NY 12550\nOrder date: 12/11/2026\nItem: Powered pressure-reducing air mattress\nHCPCS: E0277    Quantity: 1    Length of need: 99 months\nDiagnosis: L89.153 Pressure ulcer of sacral region, stage 3\nOrdering practitioner: Priya Natarajan, NP    NPI: 1520938741\nElectronically signed: Priya Natarajan, NP  12/11/2026 16:42",
+   "owner": "1P87FV4CD76",
+   "page": 2
+  },
+  {
+   "kind": "f2f_note",
+   "text": "St. Brendan Wound Care Clinic\nWOUND CARE VISIT    Date of service: 12/11/2026\nPatient: Dunleavy, Lucille   DOB: 04/11/1941   Provider: Priya Natarajan, NP\nSacral pressure injury, stage 3, 6.2 x 4.8 cm with 1.1 cm depth, slough 30%. Second ulcer: left ischial tuberosity stage 3, 3.0 x 2.5 cm.\nPlan: group 2 powered pressure-reducing mattress for the home; care plan reviewed with family and home health nurse.",
+   "owner": "1P87FV4CD76",
+   "page": 3
+  },
+  {
+   "kind": "facesheet",
+   "text": "PATIENT DEMOGRAPHICS / FACE SHEET\nName: Dunleavy, Lucille   Sex: F   DOB: 04/11/1941\nAddress: 565 Montgomery St, Newburgh, NY 12550\nPrimary insurance: Medicare Part B   Member ID: 1P87-FV4-CD76\nSecondary insurance: none on file",
+   "owner": "1P87FV4CD76",
+   "page": 4
+  }
+ ],
+ "facts": {
+  "f2f": "2026-12-11",
+  "order": "2026-12-11",
+  "criteria": [
+   "c2"
+  ]
+ }
+}

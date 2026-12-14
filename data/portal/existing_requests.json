@@ -1,0 +1,37 @@
+[
+ {
+  "par_id": "PAR-2026-118204",
+  "mbi": "3PY1MR4HF25",
+  "hcpcs": "K0823",
+  "submitted": "2026-12-09",
+  "type": "initial",
+  "status": "In review",
+  "utn": null,
+  "decision": null,
+  "reasons": []
+ },
+ {
+  "par_id": "PAR-2026-117730",
+  "mbi": "8J90HC6NQ06",
+  "hcpcs": "L1833",
+  "submitted": "2026-11-11",
+  "type": "initial",
+  "status": "Decision issued",
+  "utn": "JC0126318477PA",
+  "decision": "Provisionally affirmed",
+  "reasons": []
+ },
+ {
+  "par_id": "PAR-2026-118011",
+  "mbi": "5AT4J96TG95",
+  "hcpcs": "K0823",
+  "submitted": "2026-11-18",
+  "type": "initial",
+  "status": "Decision issued",
+  "utn": "JC0126335100PA",
+  "decision": "Non-affirmed",
+  "reasons": [
+   "Home assessment not provided. The supplier must document that the home allows use of the power wheelchair."
+  ]
+ }
+]

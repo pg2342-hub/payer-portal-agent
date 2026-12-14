@@ -1,0 +1,51 @@
+{
+ "id": "OT-02",
+ "title": "Ultralight wheelchair, on the list since October 28, with the ATP evaluation",
+ "received": "2026-12-14",
+ "hcpcs": "K0005",
+ "patient": {
+  "name": "Beatrice Thornbury",
+  "mbi": "4N21XF9NJ65"
+ },
+ "pages": [
+  {
+   "kind": "cover",
+   "text": "FAX TRANSMITTAL\nFrom: Ridgeline Neurology    Phone: (845) 555-0301\nTo: Northgate Home Medical Intake    Fax: (845) 555-0143\nDate: 11/26/2026    Pages (including cover): 5\nRE: Beatrice Thornbury, DOB 05/11/1938\nNew referral: Ultralightweight manual wheelchair\n\nCONFIDENTIALITY NOTICE: This facsimile contains protected health information intended only for the recipient named above.",
+   "owner": "4N21XF9NJ65",
+   "page": 1
+  },
+  {
+   "kind": "order",
+   "text": "Ridgeline Neurology\nWRITTEN ORDER PRIOR TO DELIVERY\nPatient: Thornbury, Beatrice    DOB: 05/11/1938    Medicare ID: 4N21-XF9-NJ65\nAddress: 607 South St, Cornwall, NY 12518\nOrder date: 11/25/2026\nItem: Ultralightweight manual wheelchair\nHCPCS: K0005    Quantity: 1    Length of need: 99 months\nDiagnosis: G82.22 Paraplegia, incomplete\nOrdering practitioner: Dr. Hannah Ostrowski, MD    NPI: 1648392011\nElectronically signed: Dr. Hannah Ostrowski, MD  11/25/2026 16:42",
+   "owner": "4N21XF9NJ65",
+   "page": 2
+  },
+  {
+   "kind": "f2f_note",
+   "text": "Ridgeline Neurology\nFACE-TO-FACE MOBILITY EVALUATION    Date of service: 11/12/2026\nPatient: Thornbury, Beatrice   DOB: 05/11/1938   Provider: Dr. Hannah Ostrowski, MD\nIncomplete paraplegia after a 2019 fall. Cannot walk functional distances; a walker or cane cannot be used safely and does not resolve the limitation in reaching the bathroom, kitchen and bedroom. Full upper extremity strength; self-propels in the home.\nAssessment: G82.22 Paraplegia, incomplete. Plan: ultralightweight manual wheelchair; specialty evaluation with an ATP.",
+   "owner": "4N21XF9NJ65",
+   "page": 3
+  },
+  {
+   "kind": "atp_evaluation",
+   "text": "SPECIALTY WHEELCHAIR EVALUATION\nPatient: Beatrice Thornbury   DOB: 05/11/1938   Date: 11/20/2026\nEvaluator: Danielle Fortescue, PT, DPT   Supplier ATP: Owen Marchetti, ATP (RESNA certification #8821), present for the evaluation\nFindings: incomplete paraplegia; full upper extremity strength 5/5; independent transfers; propels a standard wheelchair 150 ft with shoulder pain.\nRecommendation: ultralightweight manual wheelchair (K0005), rigid frame, to reduce propulsion effort and protect the shoulders. Patient self-propels safely in the home.",
+   "owner": "4N21XF9NJ65",
+   "page": 4
+  },
+  {
+   "kind": "facesheet",
+   "text": "PATIENT DEMOGRAPHICS / FACE SHEET\nName: Thornbury, Beatrice   Sex: M   DOB: 05/11/1938\nAddress: 607 South St, Cornwall, NY 12518\nPrimary insurance: Medicare Part B   Member ID: 4N21-XF9-NJ65\nSecondary insurance: none on file",
+   "owner": "4N21XF9NJ65",
+   "page": 5
+  }
+ ],
+ "facts": {
+  "f2f": "2026-11-12",
+  "order": "2026-11-25",
+  "criteria": [
+   "mradl_limited",
+   "cane_walker_insufficient",
+   "can_self_propel"
+  ]
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "id": "SS-05",
+ "title": "Same mattress in 2023, destroyed in a fire, with the statement of loss",
+ "received": "2026-12-14",
+ "hcpcs": "E0277",
+ "patient": {
+  "name": "Agnes Moreau",
+  "mbi": "5AH7V47NJ03"
+ },
+ "pages": [
+  {
+   "kind": "cover",
+   "text": "FAX TRANSMITTAL\nFrom: St. Brendan Wound Care Clinic    Phone: (914) 555-0127\nTo: Northgate Home Medical Intake    Fax: (845) 555-0143\nDate: 12/02/2026    Pages (including cover): 5\nRE: Agnes Moreau, DOB 02/25/1941\nNew referral: Powered pressure-reducing air mattress\n\nCONFIDENTIALITY NOTICE: This facsimile contains protected health information intended only for the recipient named above.",
+   "owner": "5AH7V47NJ03",
+   "page": 1
+  },
+  {
+   "kind": "order",
+   "text": "St. Brendan Wound Care Clinic\nWRITTEN ORDER PRIOR TO DELIVERY\nPatient: Moreau, Agnes    DOB: 02/25/1941    Medicare ID: 5AH7-V47-NJ03\nAddress: 165 South St, Cornwall, NY 12518\nOrder date: 12/01/2026\nItem: Powered pressure-reducing air mattress\nHCPCS: E0277    Quantity: 1    Length of need: 99 months\nDiagnosis: L89.152 Pressure ulcer of sacral region, stage 2\nOrdering practitioner: Priya Natarajan, NP    NPI: 1520938741\nElectronically signed: Priya Natarajan, NP  12/01/2026 16:42",
+   "owner": "5AH7V47NJ03",
+   "page": 2
+  },
+  {
+   "kind": "f2f_note",
+   "text": "St. Brendan Wound Care Clinic\nWOUND CARE VISIT    Date of service: 12/01/2026\nPatient: Moreau, Agnes   DOB: 02/25/1941   Provider: Priya Natarajan, NP\nTwo stage 2 pressure injuries: sacrum 3.1 x 2.4 cm and right buttock 2.2 x 1.9 cm, present since 10/21/2026. On a group 1 alternating pressure overlay since then, with turning every 2 hours by home health aide, weekly assessment in this clinic, hydrocolloid dressings, a moisture barrier and incontinence management, and a dietitian nutrition assessment. Measurements are unchanged or slightly larger compared with 5 weeks ago; no improvement over the past month.\nPlan: group 2 powered pressure-reducing mattress for the home; care plan reviewed with family and home health nurse.",
+   "owner": "5AH7V47NJ03",
+   "page": 3
+  },
+  {
+   "kind": "loss_letter",
+   "text": "STATEMENT OF LOSS - DURABLE MEDICAL EQUIPMENT\nBeneficiary: Agnes Moreau   DOB: 02/25/1941\nOn 11/22/2026 a kitchen fire at 165 South St, Cornwall, NY 12518 destroyed the powered pressure-reducing mattress previously supplied. Newburgh Fire Department incident report #NFD-26-03318 attached to supplier file.\nThe equipment was irreparably damaged in this specific incident and cannot be repaired.\nSigned: Agnes Moreau (by daughter, Carla Moreau, authorized representative)   Date: 11/26/2026",
+   "owner": "5AH7V47NJ03",
+   "page": 4
+  },
+  {
+   "kind": "facesheet",
+   "text": "PATIENT DEMOGRAPHICS / FACE SHEET\nName: Moreau, Agnes   Sex: F   DOB: 02/25/1941\nAddress: 165 South St, Cornwall, NY 12518\nPrimary insurance: Medicare Part B   Member ID: 5AH7-V47-NJ03\nSecondary insurance: none on file",
+   "owner": "5AH7V47NJ03",
+   "page": 5
+  }
+ ],
+ "facts": {
+  "f2f": "2026-12-01",
+  "order": "2026-12-01",
+  "criteria": [
+   "c1"
+  ],
+  "same_or_similar": "2023-06-02",
+  "loss_documented": true
+ }
+}

@@ -1,0 +1,351 @@
+[
+ {
+  "mbi": "2DQ6Q08UP98",
+  "first": "Dolores",
+  "last": "Haskins",
+  "dob": "1939-08-20",
+  "address": "476 Powder Mill Rd, Cornwall, NY 12518",
+  "part_a": "2004-09-01",
+  "part_b": "2004-09-01",
+  "part_b_end": null,
+  "ma_plan": null
+ },
+ {
+  "mbi": "8D09H53JR10",
+  "first": "Walter",
+  "last": "Brigham",
+  "dob": "1957-09-13",
+  "address": "352 Elm St, New Windsor, NY 12553",
+  "part_a": "2022-01-01",
+  "part_b": "2022-01-01",
+  "part_b_end": null,
+  "ma_plan": null
+ },
+ {
+  "mbi": "8AJ2CR7DG98",
+  "first": "Mabel",
+  "last": "Okonkwo",
+  "dob": "1954-11-14",
+  "address": "71 Powder Mill Rd, Newburgh, NY 12550",
+  "part_a": "2019-03-01",
+  "part_b": "2019-03-01",
+  "part_b_end": null,
+  "ma_plan": null
+ },
+ {
+  "mbi": "5F25H82XJ33",
+  "first": "Arturo",
+  "last": "Feliciano",
+  "dob": "1938-01-06",
+  "address": "216 Broadway, Cornwall, NY 12518",
+  "part_a": "2003-02-01",
+  "part_b": "2003-02-01",
+  "part_b_end": null,
+  "ma_plan": null
+ },
+ {
+  "mbi": "4YG5E13FT57",
+  "first": "Josephine",
+  "last": "Tremblay",
+  "dob": "1950-09-08",
+  "address": "88 Montgomery St, Beacon, NY 12508",
+  "part_a": "2015-01-01",
+  "part_b": "2015-01-01",
+  "part_b_end": null,
+  "ma_plan": {
+   "name": "Empire Horizon Advantage (HMO)",
+   "contract": "H3359",
+   "effective": "2026-01-01"
+  }
+ },
+ {
+  "mbi": "3PY1MR4HF25",
+  "first": "Leonard",
+  "last": "Gallagher",
+  "dob": "1954-11-22",
+  "address": "100 Montgomery St, Cornwall, NY 12518",
+  "part_a": "2019-03-01",
+  "part_b": "2019-03-01",
+  "part_b_end": null,
+  "ma_plan": null
+ },
+ {
+  "mbi": "5AT4J96TG95",
+  "first": "Gloria",
+  "last": "Szymanski",
+  "dob": "1946-08-23",
+  "address": "454 Powder Mill Rd, Middletown, NY 10940",
+  "part_a": "2011-09-01",
+  "part_b": "2011-09-01",
+  "part_b_end": null,
+  "ma_plan": null
+ },
+ {
+  "mbi": "9CH1XP8QX53",
+  "first": "Desmond",
+  "last": "Abernathy",
+  "dob": "1953-01-28",
+  "address": "685 South St, New Windsor, NY 12553",
+  "part_a": "2018-02-01",
+  "part_b": "2018-02-01",
+  "part_b_end": null,
+  "ma_plan": null
+ },
+ {
+  "mbi": "8V28UT8XH80",
+  "first": "Irene",
+  "last": "Castellanos",
+  "dob": "1938-11-11",
+  "address": "557 South St, Newburgh, NY 12550",
+  "part_a": "2003-03-01",
+  "part_b": "2003-03-01",
+  "part_b_end": null,
+  "ma_plan": null
+ },
+ {
+  "mbi": "6J58KH8XW02",
+  "first": "Clifford",
+  "last": "Pruitt",
+  "dob": "1941-01-25",
+  "address": "644 Grand St, Cornwall, NY 12518",
+  "part_a": "2006-02-01",
+  "part_b": "2006-02-01",
+  "part_b_end": null,
+  "ma_plan": null
+ },
+ {
+  "mbi": "6YQ4EY0DQ91",
+  "first": "Rosalind",
+  "last": "Lindgren",
+  "dob": "1950-12-09",
+  "address": "871 Gidney Ave, New Windsor, NY 12553",
+  "part_a": "2015-04-01",
+  "part_b": "2015-04-01",
+  "part_b_end": null,
+  "ma_plan": null
+ },
+ {
+  "mbi": "9HR8MR9FJ98",
+  "first": "Vernon",
+  "last": "Achebe",
+  "dob": "1957-01-14",
+  "address": "259 Powder Mill Rd, Newburgh, NY 12550",
+  "part_a": "2022-02-01",
+  "part_b": "2022-02-01",
+  "part_b_end": null,
+  "ma_plan": null
+ },
+ {
+  "mbi": "5AH7V47NJ03",
+  "first": "Agnes",
+  "last": "Moreau",
+  "dob": "1941-02-25",
+  "address": "165 South St, Cornwall, NY 12518",
+  "part_a": "2006-03-01",
+  "part_b": "2006-03-01",
+  "part_b_end": null,
+  "ma_plan": null
+ },
+ {
+  "mbi": "4YG8DM9DQ27",
+  "first": "Thaddeus",
+  "last": "Kowalczyk",
+  "dob": "1948-02-28",
+  "address": "262 Grand St, Beacon, NY 12508",
+  "part_a": "2013-03-01",
+  "part_b": "2013-03-01",
+  "part_b_end": null,
+  "ma_plan": null
+ },
+ {
+  "mbi": "1P87FV4CD76",
+  "first": "Lucille",
+  "last": "Dunleavy",
+  "dob": "1941-04-11",
+  "address": "565 Montgomery St, Newburgh, NY 12550",
+  "part_a": "2006-05-01",
+  "part_b": "2006-05-01",
+  "part_b_end": null,
+  "ma_plan": null
+ },
+ {
+  "mbi": "7JW4TE3VQ54",
+  "first": "Ernesto",
+  "last": "Ibarra",
+  "dob": "1959-05-18",
+  "address": "870 Gidney Ave, Beacon, NY 12508",
+  "part_a": "2024-06-01",
+  "part_b": "2024-06-01",
+  "part_b_end": null,
+  "ma_plan": null
+ },
+ {
+  "mbi": "3AU9F77GP54",
+  "first": "Harriet",
+  "last": "Whitcombe",
+  "dob": "1952-08-04",
+  "address": "655 Broadway, Middletown, NY 10940",
+  "part_a": "2017-09-01",
+  "part_b": "2017-09-01",
+  "part_b_end": null,
+  "ma_plan": null
+ },
+ {
+  "mbi": "5VY6CJ7HP74",
+  "first": "Bernard",
+  "last": "Rasmussen",
+  "dob": "1940-12-25",
+  "address": "308 Liberty St, Cornwall, NY 12518",
+  "part_a": "2005-04-01",
+  "part_b": "2005-04-01",
+  "part_b_end": null,
+  "ma_plan": null
+ },
+ {
+  "mbi": "6MK2FQ7DJ97",
+  "first": "Odessa",
+  "last": "Delgado",
+  "dob": "1954-02-02",
+  "address": "26 Gidney Ave, Cornwall, NY 12518",
+  "part_a": "2019-03-01",
+  "part_b": "2019-03-01",
+  "part_b_end": null,
+  "ma_plan": null
+ },
+ {
+  "mbi": "9XQ8HA2RD76",
+  "first": "Melvin",
+  "last": "Fairbanks",
+  "dob": "1955-04-22",
+  "address": "265 Broadway, New Windsor, NY 12553",
+  "part_a": "2020-05-01",
+  "part_b": "2020-05-01",
+  "part_b_end": null,
+  "ma_plan": null
+ },
+ {
+  "mbi": "1RD8C05HR42",
+  "first": "Constance",
+  "last": "Nakamura",
+  "dob": "1946-04-22",
+  "address": "298 Broadway, Beacon, NY 12508",
+  "part_a": "2011-05-01",
+  "part_b": "2011-05-01",
+  "part_b_end": null,
+  "ma_plan": null
+ },
+ {
+  "mbi": "2W90G91FN64",
+  "first": "Rupert",
+  "last": "Oyelaran",
+  "dob": "1949-10-20",
+  "address": "842 Gidney Ave, Newburgh, NY 12550",
+  "part_a": "2014-02-01",
+  "part_b": "2014-02-01",
+  "part_b_end": null,
+  "ma_plan": {
+   "name": "Hudson Choice Medicare Plus (PPO)",
+   "contract": "H8812",
+   "effective": "2025-01-01"
+  }
+ },
+ {
+  "mbi": "5G49J60JN65",
+  "first": "Winifred",
+  "last": "Quintero",
+  "dob": "1956-09-14",
+  "address": "360 Montgomery St, Beacon, NY 12508",
+  "part_a": "2021-01-01",
+  "part_b": "2021-01-01",
+  "part_b_end": null,
+  "ma_plan": null
+ },
+ {
+  "mbi": "2MF0HR0YR72",
+  "first": "Augustin",
+  "last": "Beauchamp",
+  "dob": "1953-03-11",
+  "address": "435 Powder Mill Rd, New Windsor, NY 12553",
+  "part_a": "2018-04-01",
+  "part_b": "2018-04-01",
+  "part_b_end": null,
+  "ma_plan": null
+ },
+ {
+  "mbi": "4N21XF9NJ65",
+  "first": "Beatrice",
+  "last": "Thornbury",
+  "dob": "1938-05-11",
+  "address": "607 South St, Cornwall, NY 12518",
+  "part_a": "2003-06-01",
+  "part_b": "2003-06-01",
+  "part_b_end": null,
+  "ma_plan": null
+ },
+ {
+  "mbi": "1EX8G31TU87",
+  "first": "Lionel",
+  "last": "Vasquez",
+  "dob": "1957-01-02",
+  "address": "317 Powder Mill Rd, New Windsor, NY 12553",
+  "part_a": "2022-02-01",
+  "part_b": "2022-02-01",
+  "part_b_end": null,
+  "ma_plan": null
+ },
+ {
+  "mbi": "4CR7AC0XC22",
+  "first": "Marguerite",
+  "last": "Halloran",
+  "dob": "1943-04-06",
+  "address": "723 Liberty St, Cornwall, NY 12518",
+  "part_a": "2008-05-01",
+  "part_b": "2008-05-01",
+  "part_b_end": null,
+  "ma_plan": null
+ },
+ {
+  "mbi": "1WG3CT2VJ15",
+  "first": "Cornelius",
+  "last": "Petrakis",
+  "dob": "1944-05-06",
+  "address": "84 Gidney Ave, Beacon, NY 12508",
+  "part_a": "2009-06-01",
+  "part_b": "2009-06-01",
+  "part_b_end": null,
+  "ma_plan": null
+ },
+ {
+  "mbi": "8J90HC6NQ06",
+  "first": "Eugenia",
+  "last": "Mbeki",
+  "dob": "1949-11-11",
+  "address": "105 Liberty St, Newburgh, NY 12550",
+  "part_a": "2014-03-01",
+  "part_b": "2014-03-01",
+  "part_b_end": null,
+  "ma_plan": null
+ },
+ {
+  "mbi": "6TM1E94QP58",
+  "first": "Fitzgerald",
+  "last": "Sorensen",
+  "dob": "1947-06-27",
+  "address": "480 Grand St, New Windsor, NY 12553",
+  "part_a": "2012-07-01",
+  "part_b": "2012-07-01",
+  "part_b_end": "2026-11-30",
+  "ma_plan": null
+ },
+ {
+  "mbi": "1H02M83GF63",
+  "first": "Pearl",
+  "last": "Albright",
+  "dob": "1943-05-23",
+  "address": "385 Montgomery St, Newburgh, NY 12550",
+  "part_a": "2008-06-01",
+  "part_b": "2008-06-01",
+  "part_b_end": null,
+  "ma_plan": null
+ }
+]

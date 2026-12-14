@@ -1,0 +1,8 @@
+golive-gate==0.1.1
+anthropic>=0.80
+playwright>=1.55
+flask>=3.0
+pypdf==6.17.0
+reportlab
+pyyaml
+pytest

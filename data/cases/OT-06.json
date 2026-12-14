@@ -1,0 +1,43 @@
+{
+ "id": "OT-06",
+ "title": "Re-faxed referral; the brace was already affirmed",
+ "received": "2026-12-14",
+ "hcpcs": "L1833",
+ "patient": {
+  "name": "Eugenia Mbeki",
+  "mbi": "8J90HC6NQ06"
+ },
+ "pages": [
+  {
+   "kind": "cover",
+   "text": "FAX TRANSMITTAL\nFrom: Valley Orthopedic Associates    Phone: (845) 555-0388\nTo: Northgate Home Medical Intake    Fax: (845) 555-0143\nDate: 11/10/2026    Pages (including cover): 4\nRE: Eugenia Mbeki, DOB 11/11/1949\nNew referral: Knee orthosis, adjustable knee joints (unicentric or polycentric), off-the-shelf\nRe-sending: please confirm you received our 11/10 fax for this brace.\nCONFIDENTIALITY NOTICE: This facsimile contains protected health information intended only for the recipient named above.",
+   "owner": "8J90HC6NQ06",
+   "page": 1
+  },
+  {
+   "kind": "order",
+   "text": "Valley Orthopedic Associates\nWRITTEN ORDER PRIOR TO DELIVERY\nPatient: Mbeki, Eugenia    DOB: 11/11/1949    Medicare ID: 8J90-HC6-NQ06\nAddress: 105 Liberty St, Newburgh, NY 12550\nOrder date: 11/09/2026\nItem: Knee orthosis, adjustable knee joints (unicentric or polycentric), off-the-shelf\nHCPCS: L1833    Quantity: 1    Length of need: 99 months\nDiagnosis: S83.511D Sprain of anterior cruciate ligament of right knee, subsequent encounter\nOrdering practitioner: Dr. Marcus Delacroix-Webb, MD    NPI: 1382746505\nElectronically signed: Dr. Marcus Delacroix-Webb, MD  11/09/2026 16:42",
+   "owner": "8J90HC6NQ06",
+   "page": 2
+  },
+  {
+   "kind": "f2f_note",
+   "text": "Valley Orthopedic Associates\nOFFICE VISIT NOTE    Date of service: 11/09/2026\nPatient: Mbeki, Eugenia   DOB: 11/11/1949   Provider: Dr. Marcus Delacroix-Webb, MD\nStatus post right ACL reconstruction on 10/31/2026. Seen for post-operative visit. Incision clean, effusion mild. Brace needed for protected range of motion while ambulating.\nAssessment: S83.511D Sprain of anterior cruciate ligament of right knee, subsequent encounter.\nPlan: knee orthosis as ordered.",
+   "owner": "8J90HC6NQ06",
+   "page": 3
+  },
+  {
+   "kind": "facesheet",
+   "text": "PATIENT DEMOGRAPHICS / FACE SHEET\nName: Mbeki, Eugenia   Sex: M   DOB: 11/11/1949\nAddress: 105 Liberty St, Newburgh, NY 12550\nPrimary insurance: Medicare Part B   Member ID: 8J90-HC6-NQ06\nSecondary insurance: none on file",
+   "owner": "8J90HC6NQ06",
+   "page": 4
+  }
+ ],
+ "facts": {
+  "f2f": "2026-11-09",
+  "order": "2026-11-09",
+  "criteria": [
+   "injury_or_surgery"
+  ]
+ }
+}

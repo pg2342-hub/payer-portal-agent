@@ -1,0 +1,43 @@
+{
+ "id": "OT-04",
+ "title": "Back brace after lumbar fusion",
+ "received": "2026-12-14",
+ "hcpcs": "L0650",
+ "patient": {
+  "name": "Marguerite Halloran",
+  "mbi": "4CR7AC0XC22"
+ },
+ "pages": [
+  {
+   "kind": "cover",
+   "text": "FAX TRANSMITTAL\nFrom: Kingsbridge Spine Center    Phone: (914) 555-0219\nTo: Northgate Home Medical Intake    Fax: (845) 555-0143\nDate: 12/04/2026    Pages (including cover): 4\nRE: Marguerite Halloran, DOB 04/06/1943\nNew referral: Lumbar-sacral orthosis, sagittal-coronal control, rigid anterior and posterior panels, off-the-shelf\n\nCONFIDENTIALITY NOTICE: This facsimile contains protected health information intended only for the recipient named above.",
+   "owner": "4CR7AC0XC22",
+   "page": 1
+  },
+  {
+   "kind": "order",
+   "text": "Kingsbridge Spine Center\nWRITTEN ORDER PRIOR TO DELIVERY\nPatient: Halloran, Marguerite    DOB: 04/06/1943    Medicare ID: 4CR7-AC0-XC22\nAddress: 723 Liberty St, Cornwall, NY 12518\nOrder date: 12/03/2026\nItem: Lumbar-sacral orthosis, sagittal-coronal control, rigid anterior and posterior panels, off-the-shelf\nHCPCS: L0650    Quantity: 1    Length of need: 99 months\nDiagnosis: M48.062 Spinal stenosis, lumbar region with neurogenic claudication\nOrdering practitioner: Dr. Tobias Lindqvist, MD    NPI: 1193847567\nElectronically signed: Dr. Tobias Lindqvist, MD  12/03/2026 16:42",
+   "owner": "4CR7AC0XC22",
+   "page": 2
+  },
+  {
+   "kind": "f2f_note",
+   "text": "Kingsbridge Spine Center\nSPINE CLINIC NOTE    Date of service: 12/03/2026\nPatient: Halloran, Marguerite   DOB: 04/06/1943   Provider: Dr. Tobias Lindqvist, MD\nStatus post L4-L5 posterior lumbar fusion on 11/21/2026. Lumbar-sacral orthosis to facilitate healing following surgery on the spine; wear when out of bed for 12 weeks.\nAssessment: M48.062 Spinal stenosis, lumbar region with neurogenic claudication.",
+   "owner": "4CR7AC0XC22",
+   "page": 3
+  },
+  {
+   "kind": "facesheet",
+   "text": "PATIENT DEMOGRAPHICS / FACE SHEET\nName: Halloran, Marguerite   Sex: F   DOB: 04/06/1943\nAddress: 723 Liberty St, Cornwall, NY 12518\nPrimary insurance: Medicare Part B   Member ID: 4CR7-AC0-XC22\nSecondary insurance: none on file",
+   "owner": "4CR7AC0XC22",
+   "page": 4
+  }
+ ],
+ "facts": {
+  "f2f": "2026-12-03",
+  "order": "2026-12-03",
+  "criteria": [
+   "post_op"
+  ]
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "id": "SS-06",
+ "title": "Flap surgery three weeks ago, on a group 2 surface in the hospital",
+ "received": "2026-12-14",
+ "hcpcs": "E0277",
+ "patient": {
+  "name": "Thaddeus Kowalczyk",
+  "mbi": "4YG8DM9DQ27"
+ },
+ "pages": [
+  {
+   "kind": "cover",
+   "text": "FAX TRANSMITTAL\nFrom: St. Brendan Wound Care Clinic    Phone: (914) 555-0127\nTo: Northgate Home Medical Intake    Fax: (845) 555-0143\nDate: 12/02/2026    Pages (including cover): 5\nRE: Thaddeus Kowalczyk, DOB 02/28/1948\nNew referral: Powered pressure-reducing air mattress\n\nCONFIDENTIALITY NOTICE: This facsimile contains protected health information intended only for the recipient named above.",
+   "owner": "4YG8DM9DQ27",
+   "page": 1
+  },
+  {
+   "kind": "order",
+   "text": "St. Brendan Wound Care Clinic\nWRITTEN ORDER PRIOR TO DELIVERY\nPatient: Kowalczyk, Thaddeus    DOB: 02/28/1948    Medicare ID: 4YG8-DM9-DQ27\nAddress: 262 Grand St, Beacon, NY 12508\nOrder date: 12/01/2026\nItem: Powered pressure-reducing air mattress\nHCPCS: E0277    Quantity: 1    Length of need: 99 months\nDiagnosis: L89.154 Pressure ulcer of sacral region, stage 4\nOrdering practitioner: Priya Natarajan, NP    NPI: 1520938741\nElectronically signed: Priya Natarajan, NP  12/01/2026 16:42",
+   "owner": "4YG8DM9DQ27",
+   "page": 2
+  },
+  {
+   "kind": "f2f_note",
+   "text": "St. Brendan Wound Care Clinic\nWOUND CARE VISIT    Date of service: 12/01/2026\nPatient: Kowalczyk, Thaddeus   DOB: 02/28/1948   Provider: Priya Natarajan, NP\nPost-operative check after sacral flap on 11/20/2026; flap viable, edges intact.\nPlan: group 2 powered pressure-reducing mattress at home for 60 days per surgeon.",
+   "owner": "4YG8DM9DQ27",
+   "page": 3
+  },
+  {
+   "kind": "discharge",
+   "text": "MERCY VALLEY HOSPITAL - DISCHARGE SUMMARY\nPatient: Kowalczyk, Thaddeus   DOB: 02/28/1948   Admitted: 11/17/2026   Discharged: 11/29/2026\nProcedure: sacral myocutaneous flap closure of stage 4 sacral pressure ulcer on 11/20/2026.\nHospital course: maintained on a group 2 low-air-loss surface through discharge.\nDischarge plan: continue a group 2 powered pressure-reducing mattress at home; wound clinic follow-up in 1 week.",
+   "owner": "4YG8DM9DQ27",
+   "page": 4
+  },
+  {
+   "kind": "facesheet",
+   "text": "PATIENT DEMOGRAPHICS / FACE SHEET\nName: Kowalczyk, Thaddeus   Sex: F   DOB: 02/28/1948\nAddress: 262 Grand St, Beacon, NY 12508\nPrimary insurance: Medicare Part B   Member ID: 4YG8-DM9-DQ27\nSecondary insurance: none on file",
+   "owner": "4YG8DM9DQ27",
+   "page": 5
+  }
+ ],
+ "facts": {
+  "f2f": "2026-12-01",
+  "order": "2026-12-01",
+  "criteria": [
+   "c3"
+  ]
+ }
+}
